@@ -148,8 +148,16 @@ export const personalInterests = [
     body: "I enjoy outdoor sports and a regular badminton game. It keeps me active and clears my head.",
   },
   {
+    title: "Tea and coffee",
+    body: "A cup of tea or coffee is part of my day. It gives me a quiet moment to think.",
+  },
+  {
+    title: "Books and movies",
+    body: "I enjoy reading books and watching movies. They help me relax and give me new ideas.",
+  },
+  {
     title: "Music",
-    body: "I love listening to music. It is part of my day, at home and on the go.",
+    body: "I love listening to music. Music helps me focus while I study and build projects.",
   },
 ] as const;
 

@@ -110,6 +110,9 @@ export function Hero({ settings }: { settings: SiteSettings }) {
                 <span className="text-brand">$</span> cat now.txt
               </p>
               <p className="text-muted-foreground">learning by building — one project at a time</p>
+              <p className="text-muted-foreground">
+                sushma karki — computer engineering graduate, aspiring ai/ml engineer
+              </p>
             </div>
           </div>
         </div>
