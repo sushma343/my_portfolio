@@ -130,3 +130,19 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
 5. If the `WomenInAnimation2026/...` `sushma` branch becomes accessible, verify the ASL,
    Library Management and Netflix projects and add accurate cards; also confirm if a
    Nepali dataset version of the sentiment notebook exists.
+
+## Deploy and extra projects (2026-12-31)
+- Pushed all commits to `sushma343/my_portfolio` with the GitHub CLI login.
+- Added 4 audited projects from the `sushma` branch of
+  `WomenInAnimation2026/PythonwithAIMLBatch1`: Nepali Sentiment Analysis (RNN 72.40%,
+  LSTM 75.26%, Bi-LSTM 73.18%, GRU 72.14%, XLM-RoBERTa 80.21% test accuracy),
+  ASL Hand Detection & Alphabet Classification (custom CNN 96.34%, YOLOv8n mAP@0.50 0.995),
+  Library Management System (Python OOP), Car Dataset EDA & Feature Engineering.
+- Featured set is now: MamaMate, Nepali Sentiment, ASL, Movie Recommendation, Transformer.
+- Vercel CLI logged in as `sushmasince2026-3909`; project `my-portfolio` is linked to
+  the GitHub repo. Production: https://my-portfolio-rho-seven-93.vercel.app
+- Env var `GROQ_API_KEY` added to Production as a secret. Chat default model changed to
+  `openai/gpt-oss-20b` (former `llama-3.3-70b-versatile` is no longer offered by Groq).
+- Verified live: pages 200, `/api/chat` returns `mode: "llm"` with grounded answers.
+- Scheduled sync workflow needs a `KNOWLEDGE_TOKEN` secret to read the
+  WomenInAnimation2026 repo; without it those entries are skipped in the workflow.
