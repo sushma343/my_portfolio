@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, Play } from "lucide-react";
+import { hasDemo } from "@/content/demo-slugs";
 import type { Project } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 import { ProjectCover } from "./ProjectCover";
@@ -16,6 +17,17 @@ function CardLinks({ project }: { project: Project }) {
         View Details
         <ArrowUpRight className="size-4" aria-hidden />
       </Link>
+      {hasDemo(project.slug) ? (
+        <Link
+          to="/projects/$slug"
+          params={{ slug: project.slug }}
+          hash="demo"
+          className="inline-flex h-11 items-center gap-2 rounded-sm border border-foreground/25 px-4 text-sm font-medium hover:border-foreground"
+        >
+          <Play className="size-4" aria-hidden />
+          Try Demo
+        </Link>
+      ) : null}
       {project.github_url ? (
         <a
           href={project.github_url}

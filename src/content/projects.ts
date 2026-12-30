@@ -7,10 +7,18 @@ import type { Project } from "@/lib/portfolio";
  */
 const STAMP = "2026-12-30T00:00:00.000Z";
 
-function project(
-  p: Omit<Project, "created_at" | "updated_at" | "thumbnail_url" | "demo_url">,
-): Project {
-  return { thumbnail_url: "", demo_url: "", created_at: STAMP, updated_at: STAMP, ...p };
+type ProjectSeed = Omit<Project, "created_at" | "updated_at" | "thumbnail_url" | "demo_url"> & {
+  demo_url?: string;
+};
+
+function project(p: ProjectSeed): Project {
+  return {
+    thumbnail_url: "",
+    created_at: STAMP,
+    updated_at: STAMP,
+    ...p,
+    demo_url: p.demo_url ?? "",
+  };
 }
 
 export const curatedProjects: Project[] = [
@@ -20,9 +28,9 @@ export const curatedProjects: Project[] = [
     slug: "mamamate-pregnancy-companion",
     category: "RAG · Full-Stack",
     short_description:
-      "A Django maternal-care platform with pregnancy tracking, wellness tools, and an assistant that answers from 600 trusted health text chunks.",
+      "A full-stack maternal-care platform for pregnant women and hospital staff: pregnancy tracking, daily wellness plans, mood check-ins, visit records, doctor chat, a community forum and a source-backed AI assistant.",
     full_description:
-      "MamaMate is a maternal care web application for pregnant women and hospital staff. It combines pregnancy tracking, daily wellness plans, mood check-ins, hospital visit records, report insights, doctor chat, a community forum and an AI assistant in one Django project.\n\nThe assistant uses Retrieval-Augmented Generation. It retrieves matching passages from a knowledge base of 600 text chunks collected from public health pages, shows the real source links, applies safety rules before any model call, and falls back to a built-in guide when no model API key is available.",
+      "MamaMate is a maternal care web application for pregnant women and hospital staff. It brings pregnancy tracking, daily wellness plans, mood check-ins, hospital visit records, report insights, doctor chat, a community forum and an AI assistant together in one Django project.\n\nThe assistant uses Retrieval-Augmented Generation over a curated knowledge base of trusted public health pages from WHO, NHS, UNICEF and other organisations. It shows the real source links, applies safety rules before any model call, and falls back to a built-in guide when no model API key is available.",
     technologies: [
       "Python",
       "Django",
@@ -36,6 +44,7 @@ export const curatedProjects: Project[] = [
     ],
     cover_style: "retrieval",
     github_url: "https://github.com/sushma343/MamaMate-Pregnancy-Companion",
+    demo_url: "https://mamamate-delta.vercel.app",
     project_status: "completed",
     is_published: true,
     is_featured: true,
@@ -44,7 +53,7 @@ export const curatedProjects: Project[] = [
       "MamaMate gives general health information only. It does not diagnose, prescribe or replace a doctor.",
     workflow_steps: [
       "User question",
-      "Retrieve matching chunks",
+      "Retrieve matching health passages",
       "Safety rules check",
       "Build prompt with sources",
       "LLM answer or built-in fallback",
@@ -65,15 +74,15 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Architecture",
-        body: "Django 4.2 with server-rendered templates and session login, plus Django REST Framework with JWT for API access. SQLite locally, PostgreSQL through DATABASE_URL in production. The AI assistant lives in the wellness_rag app: knowledge_base.py loads the chunks, vector_store.py does the retrieval, safety.py checks urgent symptoms, and llm_client.py calls an OpenAI-compatible API. Groq is an optional fallback provider.",
+        body: "Django 4.2 with server-rendered templates and session login, plus Django REST Framework with JWT for API access. SQLite locally, PostgreSQL through DATABASE_URL in production. The AI assistant lives in the wellness_rag app: knowledge_base.py loads the health passages, vector_store.py does the retrieval, safety.py checks urgent symptoms, and llm_client.py calls an OpenAI-compatible API. Groq is an optional fallback provider.",
       },
       {
-        title: "Dataset and Knowledge Base",
-        body: "data/sample_knowledge_chunks.json holds 600 deduplicated text chunks. Each chunk keeps the real page title, organisation and URL. Sources include WHO, WHO Nepal, UNICEF Nepal, NHS, MedlinePlus, CDC, NIH, ACOG, RCOG, FDA and March of Dimes pages.",
+        title: "Trusted Knowledge Base",
+        body: "The assistant searches a curated set of maternal-health passages. Each passage keeps the real page title, organisation and URL. Sources include WHO, WHO Nepal, UNICEF Nepal, NHS, MedlinePlus, CDC, NIH, ACOG, RCOG, FDA and March of Dimes pages.",
       },
       {
         title: "How Retrieval Works",
-        body: "The app uses a lightweight local TF-IDF style search over the 600 chunks, so it needs no external vector database to run. Optional embeddings with Chroma are supported for PDF report questions. Only links from retrieved source pages are shown, so the assistant does not invent references.",
+        body: "The app uses a lightweight local TF-IDF style search over the knowledge base, so it needs no external vector database to run. Optional embeddings with Chroma are supported for PDF report questions. Only links from retrieved source pages are shown, so the assistant does not invent references.",
       },
       {
         title: "Safety Rules",
@@ -89,9 +98,9 @@ export const curatedProjects: Project[] = [
       },
     ],
     metrics: [
-      { label: "Knowledge chunks", value: "600" },
       { label: "Django apps", value: "15" },
       { label: "Trusted source organisations", value: "12+" },
+      { label: "Live demo", value: "Vercel" },
     ],
     screenshots: [],
   }),
@@ -102,9 +111,9 @@ export const curatedProjects: Project[] = [
     slug: "sentiment-analysis-rnn",
     category: "NLP · Deep Learning",
     short_description:
-      "A PyTorch text classifier that predicts the sentiment of a tweet as Positive, Negative, Neutral or Irrelevant, built as a baseline for deeper NLP models.",
+      "A PyTorch tweet sentiment classifier with a complete NLP pipeline: cleaning, tokenization, stemming, vocabulary building, embeddings and a SimpleRNN baseline for four sentiment classes.",
     full_description:
-      "This project classifies tweets into four sentiment classes with a SimpleRNN in PyTorch. It covers the full text pipeline: cleaning, tokenization, stemming, vocabulary building, padding, an embedding layer, RNN training and evaluation.\n\nThe notebook is written as a baseline study. The model reaches 29.58% test accuracy after 5 epochs, close to random guessing for four classes. The notebook and results are reported as they are, and the next step is to compare stronger sequence models on the same split.",
+      "This project classifies English tweets into four sentiment classes with a SimpleRNN in PyTorch: Positive, Negative, Neutral and Irrelevant. It covers the full text pipeline from raw tweets to evaluation: regex cleaning, tokenization, Porter stemming, vocabulary building, padding, an embedding layer, RNN training and test scoring.\n\nThe SimpleRNN is a deliberately simple baseline. It reaches 29.58% test accuracy after 5 epochs, close to random guessing for four balanced classes. The project shows why longer training and stronger sequence models such as LSTM, GRU and transformers are needed for text classification.",
     technologies: ["Python", "PyTorch", "NLTK", "pandas", "scikit-learn", "Jupyter Notebook"],
     cover_style: "tokens",
     github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
@@ -168,9 +177,9 @@ export const curatedProjects: Project[] = [
     slug: "movie-recommendation-system",
     category: "Recommendation · Data",
     short_description:
-      "An item-based collaborative filtering recommender on MovieLens ratings that suggests similar movies and predicts the top 10 movies for a user.",
+      "An item-based collaborative filtering recommender on 100,836 MovieLens ratings. It predicts the top 10 unseen movies for a user and finds the closest movies to any title with cosine similarity.",
     full_description:
-      "This project builds an item-based collaborative filtering recommender on MovieLens data. Ratings from many users are arranged in a user-item matrix. Each movie is mean-centred, item-to-item cosine similarity is computed, and ratings for unseen movies are predicted from the most similar movies a user has rated.\n\nThe main functions are predict_for_user(user_id, k=50, min_neighbors=3) for unseen movies and a similar-movie lookup for any movie.",
+      "This project builds an item-based collaborative filtering recommender on the MovieLens dataset: 100,836 ratings from 610 users across 9,724 movies. Ratings are arranged in a sparse user-item matrix, each movie is mean-centred, and item-to-item cosine similarity is computed with scikit-learn.\n\nRatings for unseen movies are predicted from the most similar movies a user has already rated. The main function is predict_for_user(user_id, k=50, min_neighbors=3), which returns the top 10 unseen movies with a predicted rating. A second lookup returns the most similar movies to any title. You can try both lookups in the demo on this page.",
     technologies: ["Python", "pandas", "NumPy", "scikit-learn", "Jupyter Notebook"],
     cover_style: "grid",
     github_url: "https://github.com/sushma343/NLP",
@@ -211,7 +220,7 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Future Improvements",
-        body: "- Add a precision@k / recall@k evaluation on a held-out split\n- Combine collaborative and content-based signals\n- Add a small search interface to look up similar movies",
+        body: "- Add a precision@k / recall@k evaluation on a held-out split\n- Combine collaborative and content-based signals\n- Compare item-based and user-based filtering on the same split",
       },
     ],
     metrics: [],
@@ -224,9 +233,9 @@ export const curatedProjects: Project[] = [
     slug: "transformer-text-translation",
     category: "NLP · Deep Learning",
     short_description:
-      "A full encoder-decoder Transformer written in PyTorch, with custom attention, positional encoding and greedy decoding, trained to translate English sentences into Nepali.",
+      "A complete encoder-decoder Transformer written from scratch in PyTorch, with multi-head attention, positional encoding and greedy decoding, trained to translate English sentences into Nepali.",
     full_description:
-      'In this project I implemented the Transformer architecture from the paper "Attention Is All You Need" without a translation library. The notebook contains the building blocks: scaled dot-product attention, multi-head attention, a feed-forward network, positional encoding, an encoder stack, a decoder stack and a final output layer.\n\nThe model is trained on a small English-Nepali sentence dataset and translates short sentences with greedy decoding. For example, "he is a teacher" becomes "उनी शिक्षक हुन्".',
+      'A full implementation of the Transformer architecture from the paper "Attention Is All You Need", written in PyTorch without a translation library. The notebook contains every building block: scaled dot-product attention, multi-head attention, a feed-forward network, positional encoding, an encoder stack, a decoder stack and a final output layer.\n\nThe model is trained on a small English-Nepali sentence dataset and translates short sentences with greedy decoding. For example, "he is a teacher" becomes "उनी शिक्षक हुन्". Every module is written by hand, so the notebook shows how attention, masking and positional encoding work together.',
     technologies: ["Python", "PyTorch", "Jupyter Notebook"],
     cover_style: "grid",
     github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
@@ -280,7 +289,7 @@ export const curatedProjects: Project[] = [
     slug: "user-data-analysis-feature-engineering",
     category: "Data Analysis · ML",
     short_description:
-      "A careful data study: cleaning, encoding, cross-validated feature importance and a content-based movie matcher, with honest results against a baseline.",
+      "A complete data workflow: cleaning, encoding, scaling, cross-validated feature importance and a content-based movie matcher, with every model measured against a baseline.",
     full_description:
       "This notebook studies user profile data and MovieLens titles. It cleans and checks the data, encodes categorical and multi-label fields, scales numbers, tests whether any feature can be predicted from the others with cross-validated Random Forest models against a Dummy baseline, and builds a simple content-based movie matcher that links user interests to movie genres.\n\nThe main finding is that the dataset has no strong internal relationships, so the notebook reports that plainly instead of overstating the results.",
     technologies: ["Python", "pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "SciPy"],
@@ -290,6 +299,7 @@ export const curatedProjects: Project[] = [
     is_published: true,
     is_featured: false,
     display_order: 6,
+    notice: "",
     workflow_steps: [
       "Load data",
       "Clean and check outliers",
@@ -443,9 +453,9 @@ export const curatedProjects: Project[] = [
     slug: "nepali-sentiment-analysis",
     category: "NLP · Deep Learning",
     short_description:
-      "A Nepali text sentiment classifier that compares four recurrent models with a fine-tuned XLM-RoBERTa transformer on a cleaned Nepali dataset.",
+      "A Nepali text sentiment classifier that compares RNN, LSTM, Bi-LSTM and GRU models with a fine-tuned XLM-RoBERTa transformer on a cleaned Nepali dataset. The best model reaches 80.21% test accuracy.",
     full_description:
-      "This project classifies Nepali text into three sentiment classes. The first notebook loads, explores and cleans the Nepali data, then splits it into train, validation and test files. The second notebook trains and compares five models on the same split: RNN, LSTM, Bi-LSTM, GRU and a fine-tuned XLM-RoBERTa transformer.\n\nEach model saves its scores, training history and predictions in the results folder. XLM-RoBERTa trained on Google Colab gives the best test accuracy at 80.21%.",
+      "This project classifies Nepali text into Negative, Neutral and Positive sentiment. The first notebook loads, explores and cleans the Nepali data, then splits it into train, validation and test files. The second notebook trains and compares five models on the same split: RNN, LSTM, Bi-LSTM, GRU and a fine-tuned XLM-RoBERTa transformer.\n\nEach model saves its scores, training history and test predictions in the results folder. XLM-RoBERTa, trained on Google Colab, gives the best test accuracy at 80.21% and the best macro F1 at 0.701. LSTM is the strongest recurrent model at 75.26%. You can try the trained recurrent models in the demo on this page.",
     technologies: [
       "Python",
       "PyTorch",
@@ -495,7 +505,7 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Future Improvements",
-        body: "- Add more Nepali data from news and social media\n- Try Nepali BERT models and data augmentation\n- Add error analysis for each class and a small demo app",
+        body: "- Add more Nepali data from news and social media\n- Try Nepali BERT models and data augmentation\n- Add error analysis for each class and expand the browser demo",
       },
     ],
     metrics: [
@@ -565,7 +575,7 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Future Improvements",
-        body: "- Test on real webcam images with different lighting and backgrounds\n- Add two-hand signs and full words\n- Build a small web demo that shows the detected letter in real time",
+        body: "- Test on more webcam images with different lighting and backgrounds\n- Add two-hand signs and full words\n- Add the YOLO hand detector to the browser demo for real-time detection",
       },
     ],
     metrics: [
@@ -583,9 +593,9 @@ export const curatedProjects: Project[] = [
     slug: "library-management-system",
     category: "Python · OOP",
     short_description:
-      "A menu-driven library program built with Python classes and CSV storage: add books, register students and faculty, issue and return books, and search by title or author.",
+      "A Python OOP library manager with classes, inheritance and CSV storage. Add books, register students and faculty, issue and return books, and search by title or author. A working browser version is available in the demo on this page.",
     full_description:
-      "A console library management program written to practise object-oriented programming in Python. The code uses classes, inheritance, polymorphism and encapsulation. Students and faculty inherit from a shared Member class and have different borrowing limits.\n\nData is saved to three CSV files (books, members and borrowed records), so the library keeps its state after the program closes. Custom exceptions handle invalid input and common errors without stopping the program.",
+      "A console library management program written to practise object-oriented programming in Python. The code uses classes, inheritance, polymorphism and encapsulation. Students and faculty inherit from a shared Member class and have different borrowing limits: 3 books for students and 5 for faculty.\n\nData is saved to three CSV files (books, members and borrowed records), so the library keeps its state after the program closes. Custom exceptions handle invalid input and common errors without stopping the program.\n\nA browser demo on this page follows the same rules and includes the books, members and borrowed records from the CSV files.",
     technologies: ["Python", "OOP", "CSV files"],
     cover_style: "grid",
     github_url:
@@ -621,7 +631,7 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Future Improvements",
-        body: "- Add a database such as SQLite instead of CSV files\n- Add due dates and late fees\n- Build a small web or desktop interface",
+        body: "- Add a database such as SQLite instead of CSV files\n- Add due dates and late fees\n- Add a staff login screen for the browser demo",
       },
     ],
     metrics: [{ label: "Borrowing limit (student / faculty)", value: "3 / 5 books" }],

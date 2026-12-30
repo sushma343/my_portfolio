@@ -72,7 +72,7 @@ export const Route = createFileRoute("/api/chat")({
 
         const results = retrieve(knowledgeBase, last.content, 5);
         const context = results
-          .map((r, i) => `[${i + 1}] ${r.title}\n${r.chunk.text}`)
+          .map((r, i) => `[${i + 1}] ${r.chunk.title}\n${r.chunk.text}`)
           .join("\n\n");
         const sources = [...new Set(results.slice(0, 3).map((r) => r.chunk.source))];
 

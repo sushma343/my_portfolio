@@ -2,7 +2,7 @@ import { MessageSquare, Send, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-type Msg = { role: "user" | "assistant"; content: string; sources?: string[] };
+type Msg = { role: "user" | "assistant"; content: string; sources?: string[] | undefined };
 
 const SUGGESTIONS = [
   "Who is Sushma Karki?",

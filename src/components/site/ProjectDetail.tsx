@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Info } from "lucide-react";
 import type { ReactNode } from "react";
+import { hasDemo } from "@/content/demo-slugs";
 import { slugify, visibleSections, type Project, type ProjectLink } from "@/lib/portfolio";
+import { ProjectDemo } from "./demos/ProjectDemo";
 import { ImageGallery } from "./ImageGallery";
 import { ProjectCover } from "./ProjectCover";
 import { RichText } from "./RichText";
@@ -33,7 +35,9 @@ export function ProjectDetail({
   next: ProjectLink | null;
 }) {
   const sections = visibleSections(project.sections);
+  const showDemo = hasDemo(project.slug);
   const toc = [
+    ...(showDemo ? [{ id: "demo", title: "Try it" }] : []),
     ...(project.full_description.trim() ? [{ id: "overview", title: "Project Overview" }] : []),
     ...(project.workflow_steps.length > 0 ? [{ id: "workflow", title: "Workflow" }] : []),
     ...sections.map((s) => ({ id: `s-${slugify(s.title)}`, title: s.title })),
@@ -127,6 +131,8 @@ export function ProjectDetail({
           </div>
         </aside>
       ) : null}
+
+      {showDemo ? <ProjectDemo slug={project.slug} /> : null}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
         {toc.length > 1 ? (

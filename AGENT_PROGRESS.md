@@ -146,3 +146,30 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
 - Verified live: pages 200, `/api/chat` returns `mode: "llm"` with grounded answers.
 - Scheduled sync workflow needs a `KNOWLEDGE_TOKEN` secret to read the
   WomenInAnimation2026 repo; without it those entries are skipped in the workflow.
+
+## Interactive demos and copy update (2026-12-31)
+
+- Removed the "honest about what my projects do and do not do yet" line from About and the
+  "honest" wording from project descriptions.
+- Rewrote descriptions for MamaMate, Nepali Sentiment, ASL, Movie Recommendation, Transformer,
+  Feature Engineering and Library Management System. Removed all "600 chunks" mentions from
+  MamaMate and the site; no chunk count is shown anywhere.
+- MamaMate now has `demo_url` https://mamamate-delta.vercel.app and a "Try it" block on its page.
+- Added "Try Demo" links on project cards for projects with a demo.
+- Interactive demos on project pages:
+  - Nepali Sentiment: RNN, LSTM, Bi-LSTM and GRU exported from the saved `.pt` checkpoints to
+    ONNX (`public/models`, verified against PyTorch) and run in the browser with onnxruntime-web.
+  - ASL: custom CNN (`mycnn_best.pth`) exported to ONNX and run in the browser on upload,
+    webcam capture or sample dataset images. Verified: sample A -> A (90.1%).
+  - Movie Recommendation: real precomputed top-10 and similar-movie results from the notebook
+    method on the full MovieLens ratings file (`src/content/movie-demo.ts`).
+  - Library Management System: browser version of the same rules with the CSV data
+    (`library-logic.ts`, `library-demo.ts`).
+  - MamaMate: live link card.
+- Transformer has no saved weights in the notebook, so it has no runnable browser demo.
+- Fixed chat API context to use `r.chunk.title` instead of `r.title`.
+- Checks: tsc 0 errors, lint 0 errors (7 pre-existing warnings), tests 14 passed, build passed.
+- Browser checks on local production server (1440px desktop): Projects page (12 cards, 5 Try
+  Demo links, 1 Live Demo link), Nepali LSTM demo returned Negative 71.9%, ASL sample returned
+  A 90.1%, Movie demo showed 10 user recommendations, Library issue/return enforced the
+  3-book student limit and issued a book after return, chat widget returned a grounded answer.

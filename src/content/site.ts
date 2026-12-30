@@ -24,7 +24,7 @@ export const about = {
   paragraphs: [
     "I'm a Computer Engineering graduate from Kantipur City College in Kathmandu, Nepal. My main interest is Artificial Intelligence and Machine Learning.",
     "I learn by doing. I started with Python and data analysis, then moved to neural networks, natural language processing, transformers and Retrieval-Augmented Generation. Each project teaches me one new layer of the stack.",
-    "I am particularly interested in NLP, Large Language Models, RAG systems and Computer Vision. I want to build simple, useful tools that solve real problems, and I am honest about what my projects do and do not do yet.",
+    "I am particularly interested in NLP, Large Language Models, RAG systems and Computer Vision. I want to build simple, useful tools that solve real problems.",
   ],
   interests: [
     "Natural Language Processing",
@@ -121,15 +121,15 @@ export const learning = {
     },
     {
       title: "Retrieval-Augmented Generation",
-      body: "Built MamaMate's assistant: 600 trusted maternal-health text chunks from WHO, NHS and other public sources, retrieval, source links, safety rules, and an LLM layer with a graceful fallback when no API key is available.",
+      body: "Built MamaMate's assistant: trusted maternal-health sources from WHO, NHS and other public pages, retrieval, visible source links, safety rules, and an LLM layer with a graceful fallback when no API key is available.",
     },
     {
       title: "Collaborative and content-based recommendation",
-      body: "Practised item-item collaborative filtering with cosine similarity on MovieLens data, and a content-based genre matcher that compares recommendations honestly against a baseline.",
+      body: "Built item-item collaborative filtering with cosine similarity on MovieLens data, and a content-based genre matcher that compares recommendations against a baseline.",
     },
     {
       title: "Data analysis and feature engineering",
-      body: "Cleaning, encoding, scaling, outlier checks, exploratory analysis and cross-validated feature importance. I report when a model does not beat the baseline.",
+      body: "Cleaning, encoding, scaling, outlier checks, exploratory analysis and cross-validated feature importance. I measure each model against a baseline before drawing conclusions.",
     },
   ],
 } as const;
