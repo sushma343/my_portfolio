@@ -8,6 +8,7 @@ import {
   skillGroups,
 } from "./site";
 import { curatedProjects } from "./projects";
+import { syncedRepos } from "./synced-repos";
 
 /**
  * Central knowledge base for the portfolio assistant.
@@ -124,4 +125,37 @@ function projectChunks(): KnowledgeChunk[] {
   });
 }
 
-export const knowledgeBase: KnowledgeChunk[] = [...personalChunks(), ...projectChunks()];
+/**
+ * Live repository facts from src/content/synced-repos.ts, refreshed by
+ * `bun run sync:knowledge` (also runs in the "Sync knowledge" GitHub Action).
+ */
+function repoChunks(): KnowledgeChunk[] {
+  return syncedRepos.flatMap((r) => {
+    const p = curatedProjects.find((x) => x.slug === r.slug);
+    const title = p?.title ?? r.repo;
+    const text = [
+      `GitHub repository for ${title}: ${r.repo}.`,
+      r.description ? `Repository description: ${r.description}.` : "",
+      r.language ? `Main language: ${r.language}.` : "",
+      r.pushed_at ? `Last push to GitHub: ${r.pushed_at.slice(0, 10)}.` : "",
+      r.stars > 0 ? `Stars: ${r.stars}.` : "",
+      r.readme_summary ? `From the repository README: ${r.readme_summary}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    return [
+      {
+        id: `project:${r.slug}:repo`,
+        title: `${title} — GitHub repository status`,
+        source: `${title} (GitHub)`,
+        text,
+      },
+    ];
+  });
+}
+
+export const knowledgeBase: KnowledgeChunk[] = [
+  ...personalChunks(),
+  ...projectChunks(),
+  ...repoChunks(),
+];

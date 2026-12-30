@@ -26,23 +26,26 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
 ## Source audit results
 
 ### Existing portfolio (attached `sushma-karki`)
+
 - Worked: build, tests (8 tests), routing, SSR, admin dashboard (needs Supabase env), theme toggle.
 - Needed: portrait placeholder, hard dependency on Supabase for projects/settings, missing
   Learning and Personal Interests sections, old skills list, placeholder hero text.
 - Preserved: all routes, admin, auth, Supabase integration, design tokens, existing components.
 
 ### GitHub repositories of `sushma343` (public API)
-| Repo | Content | Used in portfolio |
-| --- | --- | --- |
-| `my_portfolio` | empty (size 0) at audit time | target remote |
-| `MamaMate-Pregnancy-Companion` | Django 4.2, 15 apps, RAG assistant with 600 health chunks | Project 1 (featured) |
-| `NLP` | `movie recommendation/recommendation.ipynb` + MovieLens `movies.csv`, `ratings.csv`; item-item collaborative filtering | Project 3 (featured) |
-| `wia-ai-ml-assignments` | 18 notebooks (Python basics, OOP, NumPy, pandas, EDA) | Project 8 |
-| `Titanic_Survival_Predication` | EDA notebook | Project 7 |
-| `weather-project` | Open-Meteo fetch + CSV + Matplotlib plot | Project 6 |
-| `Document-Classifier` | empty repo | not shown |
+
+| Repo                           | Content                                                                                                                | Used in portfolio    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `my_portfolio`                 | empty (size 0) at audit time                                                                                           | target remote        |
+| `MamaMate-Pregnancy-Companion` | Django 4.2, 15 apps, RAG assistant with 600 health chunks                                                              | Project 1 (featured) |
+| `NLP`                          | `movie recommendation/recommendation.ipynb` + MovieLens `movies.csv`, `ratings.csv`; item-item collaborative filtering | Project 3 (featured) |
+| `wia-ai-ml-assignments`        | 18 notebooks (Python basics, OOP, NumPy, pandas, EDA)                                                                  | Project 8            |
+| `Titanic_Survival_Predication` | EDA notebook                                                                                                           | Project 7            |
+| `weather-project`              | Open-Meteo fetch + CSV + Matplotlib plot                                                                               | Project 6            |
+| `Document-Classifier`          | empty repo                                                                                                             | not shown            |
 
 ### `WomenInAnimation2026/PythonwithAIMLBatch1` branch `sushma`
+
 - GitHub API returns 404 (private or not accessible without auth). **Could not inspect.**
 - Local attachments contained 3 notebooks from that work, now used:
   - `RNN_sentiment_Analysis.ipynb` — Twitter sentiment (English), 74,682 rows, 4 classes,
@@ -55,6 +58,7 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
     RandomForest vs Dummy baseline; interest-to-genre movie matcher; no predictive signal found.
 
 ### Projects in the prompt that were NOT found
+
 - ASL project (American Sign Language) — not in the public repos or attachments.
 - Library Management System — not found.
 - Netflix Data Analysis / ML project — not found (no Netflix dataset in accessible repos).
@@ -80,6 +84,14 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
     loading, error, clear chat, source labels)
   - chatbot is a portfolio feature, not listed as a project.
 - [x] `.env.example`, CI workflow, `AGENT_PROGRESS.md`.
+- [x] Automatic knowledge sync: `scripts/sync-knowledge.ts` (`bun run sync:knowledge`)
+      writes `src/content/synced-repos.ts` from the GitHub API; `src/content/knowledge.ts`
+      adds a `:repo` chunk per repository; `.github/workflows/sync-knowledge.yml` runs it
+      weekly, on manual run and when `projects.ts` or the script changes, and commits the
+      result. Private repos (WomenInAnimation2026) are skipped until a token with read
+      access is added as the workflow's `GITHUB_TOKEN` secret.
+- [x] Local run of `bun run sync:knowledge`: 5 public repos synced
+      (MamaMate, NLP, weather-project, Titanic, wia-ai-ml-assignments); WIA repo skipped (404).
 
 ## Tests performed
 

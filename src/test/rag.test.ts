@@ -32,6 +32,12 @@ describe("portfolio assistant retrieval", () => {
     }
   });
 
+  it("includes synced GitHub facts for public repositories", () => {
+    const repoChunks = knowledgeBase.filter((c) => c.id.endsWith(":repo"));
+    expect(repoChunks.length).toBeGreaterThan(0);
+    expect(repoChunks.some((c) => c.id === "project:mamamate-pregnancy-companion:repo")).toBe(true);
+  });
+
   it("drops common stop words when tokenizing", () => {
     expect(tokenize("What is the RAG project?")).toEqual(["rag", "project"]);
   });

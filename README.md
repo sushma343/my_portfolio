@@ -5,12 +5,12 @@ projects, the resume PDF and contact messages.
 
 ## Stack and technical decisions
 
-| Area | Choice | Why |
-| --- | --- | --- |
-| Framework | TanStack Start (React 19, TypeScript, Vite, server-side rendering) | The project started on this stack; kept instead of migrating to Next.js. Pages are server-rendered for SEO. |
-| Styling | Tailwind CSS v4 with design tokens in `src/styles.css`, shadcn/ui, Lucide icons | One place for colours, fonts and dark mode. |
-| Data | Supabase (PostgreSQL, authentication, file storage) | Persistent storage with row-level security. |
-| Hosting | TanStack Start / Nitro (portable server runtime) | Build output can be deployed to a supported host. |
+| Area      | Choice                                                                          | Why                                                                                                         |
+| --------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Framework | TanStack Start (React 19, TypeScript, Vite, server-side rendering)              | The project started on this stack; kept instead of migrating to Next.js. Pages are server-rendered for SEO. |
+| Styling   | Tailwind CSS v4 with design tokens in `src/styles.css`, shadcn/ui, Lucide icons | One place for colours, fonts and dark mode.                                                                 |
+| Data      | Supabase (PostgreSQL, authentication, file storage)                             | Persistent storage with row-level security.                                                                 |
+| Hosting   | TanStack Start / Nitro (portable server runtime)                                | Build output can be deployed to a supported host.                                                           |
 
 ## Structure
 
@@ -65,6 +65,12 @@ component in `src/components/site/`, add it to `src/routes/index.tsx` and to
   `LLM_MODEL`). Without a key it still answers from retrieved content.
 - UI: `src/components/site/ChatWidget.tsx`, shown on every public page.
 - The assistant is part of the portfolio, not a project card.
+- Automatic sync: `bun run sync:knowledge` reads every project repository from GitHub
+  (description, language, stars, last push date, README summary) and writes
+  `src/content/synced-repos.ts`, which the knowledge base uses. The workflow
+  `.github/workflows/sync-knowledge.yml` runs it every Monday, when `projects.ts` or the
+  script changes, and on manual run. To include a private repository, add a secret token
+  with read access and set it as `GITHUB_TOKEN` in that workflow. See `scripts/README.md`.
 
 ## Local development
 
