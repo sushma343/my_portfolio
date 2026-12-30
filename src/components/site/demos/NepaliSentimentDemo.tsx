@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, Sparkles } from "lucide-react";
 import type { InferenceSession } from "onnxruntime-web";
 import { nepaliDemoExamples, nepaliDemoLabels, nepaliDemoModels } from "@/content/nepali-demo";
@@ -44,6 +44,23 @@ export function NepaliSentimentDemo() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ label: string; probs: number[] } | null>(null);
+  const [modelStatus, setModelStatus] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    let active = true;
+    setModelStatus("loading");
+    void Promise.all([getVocab(), getSession(modelKey)]).then(
+      () => {
+        if (active) setModelStatus("ready");
+      },
+      () => {
+        if (active) setModelStatus("error");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [modelKey]);
 
   const datasetLabel = nepaliDemoExamples.find((e) => e.text === text)?.label;
 
@@ -155,6 +172,12 @@ export function NepaliSentimentDemo() {
         >
           Use a test example
         </button>
+        {modelStatus === "loading" ? (
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Loader2 className="size-3.5 animate-spin" aria-hidden />
+            Loading model...
+          </span>
+        ) : null}
         {datasetLabel ? (
           <span className="text-xs text-muted-foreground">
             Dataset label for this example:{" "}

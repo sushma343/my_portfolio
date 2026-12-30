@@ -29,10 +29,7 @@ export function Hero({ settings }: { settings: SiteSettings }) {
           </p>
 
           <h1 className="mt-6 text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]">
-            <span className="block text-xl font-medium tracking-normal text-brand sm:text-2xl">
-              {person.name}
-            </span>
-            <span className="mt-3 block">{person.headline}</span>
+            <span className="block">{person.headline}</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -93,10 +90,12 @@ export function Hero({ settings }: { settings: SiteSettings }) {
                 fetchPriority="high"
                 className="size-full object-cover object-top"
               />
-              <span className="eyebrow absolute left-3 top-3 rounded-sm bg-background/85 px-2 py-1 text-muted-foreground backdrop-blur-sm">
-                fig. 01
-              </span>
             </figure>
+
+            <div className="mt-4">
+              <p className="text-2xl font-semibold tracking-tight">{person.name}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{person.identity}</p>
+            </div>
 
             <div className="mt-4 rounded-sm border border-border bg-card p-4 font-mono text-[0.8rem] leading-relaxed">
               <p>

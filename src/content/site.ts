@@ -14,7 +14,7 @@ export const person = {
   location: "Kathmandu, Nepal",
   phone: "+9779862139696",
   phoneDisplay: "+977 986-2139696",
-  email: "sushmasince2026@gmail.com",
+  email: "sushmakarki961@gmail.com",
   github: "https://github.com/sushma343",
   linkedin: "https://linkedin.com/in/sushma-karki-359429320",
   educationLine: "B.E. Computer Engineering, Kantipur City College (2022–2026)",
@@ -55,7 +55,7 @@ export const skillGroups = [
       "Scikit-learn",
       "NLTK",
       "Transformers",
-      "RNN / LSTM concepts",
+      "RNN / LSTM",
       "CNNs",
       "Transfer Learning",
     ],
@@ -78,7 +78,7 @@ export const skillGroups = [
   },
   {
     title: "Frontend Development",
-    items: ["React", "HTML", "CSS", "Tailwind CSS", "TanStack Start"],
+    items: ["React", "HTML", "CSS", "Tailwind CSS"],
   },
   {
     title: "Databases & Vector Search",
@@ -106,7 +106,7 @@ export const learningNow = {
   items: [
     "Fine-tuning transformer models",
     "RAG evaluation",
-    "Computer vision for sign language",
+    "Computer Vision",
     "Model deployment",
   ],
 } as const;
@@ -136,14 +136,20 @@ export const learning = {
 
 export const personalInterests = [
   {
-    title: "Hiking",
-    body: "Walking in the hills around the Kathmandu valley and discovering new places.",
+    title: "Hiking and nature",
+    body: "I love the mountains and quiet views. A walk in the hills around Kathmandu is my favourite way to reset.",
   },
-  { title: "Badminton", body: "A regular game to clear my head and stay active." },
-  { title: "Music", body: "Music helps me focus while I study and build projects." },
   {
-    title: "Learning new things",
-    body: "I like trying new tools and ideas, and understanding how they work inside.",
+    title: "Walking and exploring",
+    body: "I like long walks, finding new places and taking time to explore. New corners of the valley always interest me.",
+  },
+  {
+    title: "Staying active",
+    body: "I enjoy outdoor sports and a regular badminton game. It keeps me active and clears my head.",
+  },
+  {
+    title: "Music",
+    body: "I love listening to music. It is part of my day, at home and on the go.",
   },
 ] as const;
 

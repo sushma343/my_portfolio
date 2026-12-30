@@ -4,6 +4,7 @@ import { DemoFrame } from "./DemoFrame";
 import { LibraryDemo } from "./LibraryDemo";
 import { MovieDemo } from "./MovieDemo";
 import { NepaliSentimentDemo } from "./NepaliSentimentDemo";
+import { WeatherDemo } from "./WeatherDemo";
 
 export { DEMO_SLUGS, hasDemo } from "@/content/demo-slugs";
 
@@ -39,5 +40,6 @@ export function ProjectDemo({ slug }: { slug: string }) {
   if (slug === "movie-recommendation-system") return <MovieDemo />;
   if (slug === "asl-hand-detection-classification") return <AslDemo />;
   if (slug === "library-management-system") return <LibraryDemo />;
+  if (slug === "weather-data-analysis") return <WeatherDemo />;
   return null;
 }

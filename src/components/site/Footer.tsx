@@ -52,7 +52,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
       </div>
       <div className="border-t border-border">
         <p className="shell py-4 font-mono text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {person.name}. Built with care in Kathmandu.
+          © {new Date().getFullYear()} {person.name}.
         </p>
       </div>
     </footer>

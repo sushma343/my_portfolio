@@ -25,7 +25,10 @@ async function getSession() {
       return ort.InferenceSession.create("/models/asl-cnn.onnx", {
         executionProviders: ["wasm"],
       });
-    })();
+    })().catch((error: unknown) => {
+      sessionPromise = null;
+      throw error;
+    });
   }
   return sessionPromise;
 }
@@ -38,15 +41,35 @@ export function AslDemo() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [cameraOn, setCameraOn] = useState(false);
+  const [modelStatus, setModelStatus] = useState<"loading" | "ready" | "error">("loading");
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const objectUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
+    let active = true;
+    void getSession().then(
+      () => {
+        if (active) setModelStatus("ready");
+      },
+      () => {
+        if (active) setModelStatus("error");
+      },
+    );
     return () => {
+      active = false;
       streamRef.current?.getTracks().forEach((t) => t.stop());
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
     };
   }, []);
+
+  function releaseObjectUrl() {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+  }
 
   async function classify(source: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement) {
     setBusy(true);
@@ -113,7 +136,9 @@ export function AslDemo() {
       setError("Please choose an image file.");
       return;
     }
+    releaseObjectUrl();
     const url = URL.createObjectURL(file);
+    objectUrlRef.current = url;
     void loadImageAndClassify(url);
   }
 
@@ -255,7 +280,7 @@ export function AslDemo() {
           {busy ? (
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" aria-hidden />
-              Loading model and classifying...
+              {modelStatus === "loading" ? "Loading model and classifying..." : "Classifying..."}
             </p>
           ) : result ? (
             <div className="mt-3">
@@ -276,6 +301,7 @@ export function AslDemo() {
                 type="button"
                 className={`${ghostButtonClass} mt-6`}
                 onClick={() => {
+                  releaseObjectUrl();
                   setPreview(null);
                   setResult(null);
                   setError(null);
@@ -287,7 +313,9 @@ export function AslDemo() {
             </div>
           ) : (
             <p className="mt-3 text-sm text-muted-foreground">
-              The predicted letter and the top three probabilities will appear here.
+              {modelStatus === "loading"
+                ? "Loading the model in the background..."
+                : "The predicted letter and the top three probabilities will appear here."}
             </p>
           )}
           <DemoError message={error} />

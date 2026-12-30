@@ -5,6 +5,7 @@ export const DEMO_SLUGS = [
   "movie-recommendation-system",
   "asl-hand-detection-classification",
   "library-management-system",
+  "weather-data-analysis",
 ] as const;
 
 export function hasDemo(slug: string): boolean {

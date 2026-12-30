@@ -1,9 +1,11 @@
 /** Loads onnxruntime-web only in the browser, with local WASM files. */
-let ortPromise: Promise<typeof import("onnxruntime-web")> | null = null;
+let ortPromise: Promise<typeof import("onnxruntime-web/wasm")> | null = null;
 
 export function loadOrt() {
   if (!ortPromise) {
-    ortPromise = import("onnxruntime-web").then((ort) => {
+    // The WASM-only bundle loads the 14.8 MB WASM file. The default bundle loads
+    // a 29.5 MB WebGPU/JSEP file that this site does not use.
+    ortPromise = import("onnxruntime-web/wasm").then((ort) => {
       ort.env.wasm.wasmPaths = "/ort/";
       ort.env.wasm.numThreads = 1;
       return ort;

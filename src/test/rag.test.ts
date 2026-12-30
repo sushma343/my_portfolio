@@ -38,6 +38,19 @@ describe("portfolio assistant retrieval", () => {
     expect(repoChunks.some((c) => c.id === "project:mamamate-pregnancy-companion:repo")).toBe(true);
   });
 
+  it("answers personal preference questions from the personal knowledge base", () => {
+    const tea = retrieve(knowledgeBase, "Does Sushma like tea or coffee?", 3);
+    expect(tea.some((r) => r.chunk.id === "personal:lifestyle")).toBe(true);
+    const likes = retrieve(knowledgeBase, "What does Sushma like?", 3);
+    expect(likes.some((r) => r.chunk.id === "personal:lifestyle")).toBe(true);
+    const contact = retrieve(knowledgeBase, "What is Sushma's email address?", 3);
+    expect(contact.some((r) => r.chunk.id === "personal:contact")).toBe(true);
+    const based = retrieve(knowledgeBase, "Where is Sushma based?", 3);
+    expect(based[0]?.chunk.id).toBe("personal:profile");
+    const live = retrieve(knowledgeBase, "Where does Sushma live?", 3);
+    expect(live[0]?.chunk.id).toBe("personal:profile");
+  });
+
   it("drops common stop words when tokenizing", () => {
     expect(tokenize("What is the RAG project?")).toEqual(["rag", "project"]);
   });

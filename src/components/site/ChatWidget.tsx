@@ -6,15 +6,15 @@ type Msg = { role: "user" | "assistant"; content: string; sources?: string[] | u
 
 const SUGGESTIONS = [
   "Who is Sushma Karki?",
-  "What are her main projects?",
-  "Explain the MamaMate project.",
-  "What technologies does she use?",
+  "Does Sushma like tea or coffee?",
+  "What projects has she built?",
+  "How can I contact Sushma?",
 ];
 
 const WELCOME: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm Sushma's portfolio assistant. Ask me about her background, skills, projects or contact details.",
+    "Hi! I'm Sushma's portfolio assistant. Ask me about her background, projects, skills, interests (tea, coffee, books, movies, music, hiking) or contact details.",
 };
 
 /** Floating portfolio assistant. Answers are grounded in the site's knowledge base. */

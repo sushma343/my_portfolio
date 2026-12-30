@@ -99,7 +99,7 @@ export async function fetchSiteSettings(client?: SupabaseClient<Database>): Prom
     return {
       contact_email: person.email,
       github_url: person.github,
-      resume: null,
+      resume: { file_name: "Sushma_Karki_CV.pdf", updated_at: "2026-12-30T00:00:00.000Z" },
     };
   }
   const supabase = client ?? publicClient();

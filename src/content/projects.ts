@@ -120,7 +120,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 7,
+    display_order: 8,
     notice:
       "This is a baseline model. The reported 29.58% test accuracy is close to chance for four classes. LSTM, Bi-LSTM, GRU and fine-tuned transformer runs are not in the inspected notebook and are listed as future work, not results.",
     workflow_steps: [
@@ -284,166 +284,42 @@ export const curatedProjects: Project[] = [
   }),
 
   project({
-    id: "user-data-analysis-feature-engineering",
-    title: "Feature Engineering & User Data Analysis",
-    slug: "user-data-analysis-feature-engineering",
-    category: "Data Analysis · ML",
-    short_description:
-      "A complete data workflow: cleaning, encoding, scaling, cross-validated feature importance and a content-based movie matcher, with every model measured against a baseline.",
-    full_description:
-      "This notebook studies user profile data and MovieLens titles. It cleans and checks the data, encodes categorical and multi-label fields, scales numbers, tests whether any feature can be predicted from the others with cross-validated Random Forest models against a Dummy baseline, and builds a simple content-based movie matcher that links user interests to movie genres.\n\nThe main finding is that the dataset has no strong internal relationships, so the notebook reports that plainly instead of overstating the results.",
-    technologies: ["Python", "pandas", "NumPy", "scikit-learn", "Matplotlib", "Seaborn", "SciPy"],
-    cover_style: "grid",
-    github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
-    project_status: "completed",
-    is_published: true,
-    is_featured: false,
-    display_order: 6,
-    notice: "",
-    workflow_steps: [
-      "Load data",
-      "Clean and check outliers",
-      "Encode and scale features",
-      "Explore relationships",
-      "Cross-validate models vs baseline",
-      "Recommend by interest and genre",
-    ],
-    sections: [
-      {
-        title: "Dataset",
-        body: "product.csv: 1000 user profiles with Age, Gender, Location, Income, Interests, Last_Login_Days_Ago, Purchase_Frequency and Average_Order_Value.\n\nmovies.csv: 9742 MovieLens titles with title and genres.",
-      },
-      {
-        title: "Cleaning and Preprocessing",
-        body: "- Drop the unnamed index column and duplicate rows\n- Strip and title-case text columns, fill missing values with mode or median\n- IQR outlier check on the numeric columns (0 outliers found)\n- LabelEncoder for single-value categories\n- MultiLabelBinarizer for movie genres\n- StandardScaler for numeric features",
-      },
-      {
-        title: "Relationships and Feature Importance",
-        body: "A Random Forest predicts each target from the other features and is compared with a baseline that ignores the features, using 5-fold cross-validation. Correlations were close to zero and the models did not beat the baseline. The notebook states that tall bars in a built-in importance chart are not evidence of a real relationship.",
-      },
-      {
-        title: "Recommendation",
-        body: "The recommender matches a user's interest to movie genres with cosine similarity, with an optional liked movie to blend in. For example, user #1 was matched with Action and Drama titles such as Marked for Death (1990). 86 different movies were recommended across all 1000 users.\n\nAccuracy cannot be measured because there are no viewing or rating records. A high score means a close genre match only.",
-      },
-      {
-        title: "Limitations",
-        body: "- The user file is synthetic, so no real behaviour can be learned\n- The recommender has no feedback data for evaluation",
-      },
-      {
-        title: "Future Improvements",
-        body: "- Join a ratings file (userId, movieId, rating) and add collaborative filtering\n- Evaluate with precision@k once real feedback exists",
-      },
-    ],
-    metrics: [
-      { label: "User profiles", value: "1,000" },
-      { label: "Movie titles", value: "9,742" },
-      { label: "Unique recommended movies", value: "86" },
-    ],
-    screenshots: [],
-  }),
-
-  project({
     id: "weather-data-analysis",
     title: "Weather Data Analysis",
     slug: "weather-data-analysis",
     category: "Data · Python",
     short_description:
-      "A small Python project that fetches a week of Kathmandu temperature data from the free Open-Meteo API, saves it to CSV and plots the trend.",
+      "A weather project that fetches temperature data from the free Open-Meteo API and draws a trend chart. The live demo here lets you choose any city and shows a 7-day forecast with current conditions.",
     full_description:
-      "This project fetches daily maximum and minimum temperature for Kathmandu from the Open-Meteo public API for the last seven days. It stores the result in a CSV file and draws a Matplotlib chart of maximum, minimum and average temperature.\n\nIt is a simple end-to-end example of API data, pandas processing and visualisation.",
+      "This project fetches daily maximum and minimum temperature for Kathmandu from the free Open-Meteo API for the last seven days, saves the data to a CSV file and draws a Matplotlib chart of maximum, minimum and average temperature.\n\nThe live demo on this page extends the same idea into a small dashboard. Choose a city or search for any place, and the browser fetches a 7-day forecast from Open-Meteo and draws the temperature chart, current temperature, humidity and wind. It needs no API key.",
     technologies: ["Python", "requests", "pandas", "Matplotlib", "Open-Meteo API"],
     cover_style: "grid",
     github_url: "https://github.com/sushma343/weather-project",
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 10,
+    display_order: 7,
     notice:
       "Uses the free Open-Meteo API and needs no API key. Forecast accuracy depends on Open-Meteo.",
     workflow_steps: [
-      "Set Kathmandu coordinates",
-      "Request last 7 days",
-      "Parse daily data",
-      "Save data.csv",
-      "Plot temperatures",
+      "Choose a city or search any place",
+      "Request the 7-day forecast from Open-Meteo",
+      "Parse daily maximum and minimum temperature",
+      "Compute the average temperature",
+      "Draw the temperature chart",
+      "Show current humidity, wind and conditions",
     ],
     sections: [
       {
         title: "Features",
-        body: "- Fetches daily temperature_2m_max and temperature_2m_min from api.open-meteo.com\n- Location set in config.py (Kathmandu: 27.7172, 85.3240)\n- Saves to data.csv and plots Max, Min and Avg temperature to weather_plot.png",
+        body: "- Python script: fetches temperature_2m_max and temperature_2m_min from api.open-meteo.com for Kathmandu, saves data.csv and plots Max, Min and Avg temperature to weather_plot.png\n- Live browser demo: choose from a list of cities or search for any place\n- Fetches a 7-day forecast from Open-Meteo with no API key\n- Draws a temperature chart with max, min and average lines and a shaded range\n- Shows current temperature, feels-like temperature, humidity and wind speed\n- Handles loading, empty search results, network errors and retry",
       },
       {
         title: "Future Improvements",
-        body: "- Add city search and current conditions such as humidity and wind speed\n- Build a responsive web dashboard\n- Add loading and error states for the API",
+        body: "- Add hourly forecasts and rain charts\n- Compare two cities on the same chart\n- Save favourite locations",
       },
     ],
     metrics: [],
-    screenshots: [],
-  }),
-
-  project({
-    id: "titanic-survival-eda",
-    title: "Titanic Survival Analysis",
-    slug: "titanic-survival-eda",
-    category: "Data Analysis",
-    short_description:
-      "Exploratory data analysis of the Titanic passenger data: missing values, feature creation and survival patterns by sex, age group and family size.",
-    full_description:
-      "A practice data analysis notebook on the Titanic dataset. It handles missing values, encodes categories, creates FamilySize, IsAlone and AgeGroup features, and explores survival patterns with pandas and Seaborn charts.",
-    technologies: ["Python", "pandas", "NumPy", "Seaborn", "Matplotlib", "Jupyter Notebook"],
-    cover_style: "grid",
-    github_url: "https://github.com/sushma343/Titanic_Survival_Predication",
-    project_status: "completed",
-    is_published: true,
-    is_featured: false,
-    display_order: 11,
-    notice: "",
-    workflow_steps: [
-      "Load data",
-      "Handle missing values",
-      "Create features",
-      "Group and plot",
-      "Read patterns",
-    ],
-    sections: [
-      {
-        title: "What I Did",
-        body: "- Filled missing Age with the mean and Embarked with the mode\n- Encoded Sex and Embarked\n- Created FamilySize, IsAlone and AgeGroup features\n- Checked duplicates, summary statistics and survival rate by group",
-      },
-      {
-        title: "Future Improvements",
-        body: "- Add a baseline classification model with cross-validation\n- Compare a logistic regression model with a tree model",
-      },
-    ],
-    metrics: [],
-    screenshots: [],
-  }),
-
-  project({
-    id: "python-eda-assignments",
-    title: "Python & Data Analysis Assignments",
-    slug: "python-eda-assignments",
-    category: "Learning · Python",
-    short_description:
-      "A set of 18 graded notebooks covering Python fundamentals, OOP, file handling, NumPy, pandas and EDA, from my Women in Animation AI/ML course.",
-    full_description:
-      "These are the assignments from the first stage of the Women in Animation AI/ML course: Python plus EDA. They cover string methods, lists and dictionaries, conditionals, loops, functions, asyncio, map and lambda, exception handling, classes, inheritance, composition, dunder methods, CSV reading with DictReader, NumPy arrays and slicing, and skewness.",
-    technologies: ["Python", "NumPy", "pandas", "Jupyter Notebook"],
-    cover_style: "grid",
-    github_url: "https://github.com/sushma343/wia-ai-ml-assignments",
-    project_status: "completed",
-    is_published: true,
-    is_featured: false,
-    display_order: 12,
-    notice: "",
-    workflow_steps: ["Read the task", "Write the code", "Run and check output"],
-    sections: [
-      {
-        title: "Topics Covered",
-        body: "- Python basics: strings, lists, tuples, sets, dictionaries\n- Control flow, loops, functions, lambda, map, asyncio\n- OOP: classes, inheritance, composition, dunder methods\n- CSV files and NumPy arrays\n- Array slicing and skewness",
-      },
-    ],
-    metrics: [{ label: "Notebooks", value: "18" }],
     screenshots: [],
   }),
 
@@ -603,7 +479,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 8,
+    display_order: 6,
     notice: "",
     workflow_steps: [
       "Start menu",
@@ -635,71 +511,6 @@ export const curatedProjects: Project[] = [
       },
     ],
     metrics: [{ label: "Borrowing limit (student / faculty)", value: "3 / 5 books" }],
-    screenshots: [],
-  }),
-
-  project({
-    id: "car-dataset-feature-engineering",
-    title: "Car Dataset — EDA & Feature Engineering",
-    slug: "car-dataset-feature-engineering",
-    category: "Data Analysis · ML",
-    short_description:
-      "EDA and feature engineering on a 205-row car dataset, done twice: once with manual pandas steps and once with a reusable scikit-learn Pipeline.",
-    full_description:
-      "This project explores and prepares a car dataset for price prediction. It covers data checks, cleaning, charts of price and categories, and feature engineering such as brand extraction, word-to-number mapping, engine power ratio and power-to-weight ratio.\n\nThe work is done in two notebooks. The manual notebook shows every step in clear pandas code. The pipeline notebook wraps the same logic in a custom transformer and a scikit-learn ColumnTransformer, then fits it only on training data to avoid data leakage.",
-    technologies: [
-      "Python",
-      "pandas",
-      "NumPy",
-      "scikit-learn",
-      "Matplotlib",
-      "Seaborn",
-      "Jupyter Notebook",
-    ],
-    cover_style: "grid",
-    github_url:
-      "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma/feature%20engineering%20projects",
-    project_status: "completed",
-    is_published: true,
-    is_featured: false,
-    display_order: 9,
-    notice:
-      "No price prediction model is trained in these notebooks. They prepare and check the features for a future model.",
-    workflow_steps: [
-      "Load car_dataset.csv",
-      "Check missing values and duplicates",
-      "Plot price and categories",
-      "Clean and engineer features",
-      "Split train and test",
-      "Encode and scale with a pipeline",
-    ],
-    sections: [
-      {
-        title: "Dataset",
-        body: "car_dataset.csv with 205 rows and 26 columns, including symboling, CarName, fueltype, aspiration, doornumber, carbody, drivewheel, enginelocation, engine and size fields, horsepower, fuel economy and price.",
-      },
-      {
-        title: "EDA and Cleaning",
-        body: "- Check shape, summary statistics, missing values and duplicates\n- Histogram and box plot of price to see the spread and outliers\n- Correlation heatmap of numeric columns\n- Bar charts of categorical columns such as fueltype, aspiration, carbody, drivewheel and enginetype\n- Fill missing numeric values with the median and drop car_ID",
-      },
-      {
-        title: "Feature Engineering",
-        body: "- Extract brand from CarName, for example alfa-romero\n- Map word numbers (two, four, six and so on) to numbers\n- Add engine_power_ratio = horsepower / enginesize\n- Add power_to_weight = horsepower / curbweight\n- Drop the original text columns\n- Split features and target (price), then one-hot encode categories and scale numeric columns with StandardScaler",
-      },
-      {
-        title: "Pipeline Notebook",
-        body: "The second notebook rebuilds the work as a scikit-learn Pipeline: a custom CarFeatureEngineer transformer creates the new columns, then a ColumnTransformer handles missing values, one-hot encoding and scaling. The pipeline is fitted on the training split only and then used to transform the test split.",
-      },
-      {
-        title: "Future Improvements",
-        body: "- Train and evaluate a regression model to predict price\n- Compare models with cross-validation\n- Add a small dashboard for exploring the data",
-      },
-    ],
-    metrics: [
-      { label: "Rows", value: "205" },
-      { label: "Columns", value: "26" },
-      { label: "Notebooks (manual and pipeline)", value: "2" },
-    ],
     screenshots: [],
   }),
 ];

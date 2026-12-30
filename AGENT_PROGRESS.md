@@ -132,6 +132,7 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
    Nepali dataset version of the sentiment notebook exists.
 
 ## Deploy and extra projects (2026-12-31)
+
 - Pushed all commits to `sushma343/my_portfolio` with the GitHub CLI login.
 - Added 4 audited projects from the `sushma` branch of
   `WomenInAnimation2026/PythonwithAIMLBatch1`: Nepali Sentiment Analysis (RNN 72.40%,
@@ -173,3 +174,36 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
   Demo links, 1 Live Demo link), Nepali LSTM demo returned Negative 71.9%, ASL sample returned
   A 90.1%, Movie demo showed 10 user recommendations, Library issue/return enforced the
   3-book student limit and issued a book after return, chat widget returned a grounded answer.
+
+## Final review, weather demo and personal RAG update (2026-12-31)
+
+- Reviewed ONNX/WASM loading: the default onnxruntime-web bundle loaded the 29.5 MB
+  WebGPU/JSEP WASM file. Switched to the WASM-only entry and added the
+  `onnxruntime-web-use-extern-wasm` resolve condition. The site now loads only
+  `/ort/ort-wasm-simd-threaded.mjs` + `/ort/ort-wasm-simd-threaded.wasm` (14.8 MB); the
+  unused JSEP files and the duplicate hashed WASM copy are gone.
+- Added `vercel.json` cache headers (one year, immutable) for `/models/*`, `/ort/*` and
+  `/demo/asl/*`.
+- Preloaded the Nepali and ASL models on demo mount with loading status. ASL now resets a
+  failed session promise so retry works, and releases uploaded image object URLs.
+- Added a live Weather demo (`WeatherDemo.tsx`): city dropdown, city search with Open-Meteo
+  geocoding, 7-day forecast, current conditions, SVG max/min/avg temperature chart, daily
+  cards, loading/error/retry. Weather project copy and workflow updated.
+- Removed projects: Feature Engineering & User Data Analysis, Titanic Survival Analysis,
+  Python & Data Analysis Assignments, Car Dataset EDA & Feature Engineering. Synced repo
+  list refreshed (3 public repos). Remaining projects: 8 (5 featured, 6 demos).
+- Updated site content: email sushmakarki961@gmail.com; removed "fig. 01" watermark; moved
+  name below portrait; header brand is "Portfolio."; removed TanStack Start and changed
+  "RNN / LSTM concepts" to "RNN / LSTM"; current exploring item is "Computer Vision";
+  personal interests rewritten; footer no longer says "Built with care in Kathmandu."
+- Added `public/resume.pdf` from the attached CV. Static fallback settings now include the
+  resume; `/api/public/resume` redirects to `/resume.pdf` when Supabase is not configured.
+- Added the `rag/` folder (`personal-knowledge.json`, `README.md`) and merged it into
+  `src/content/knowledge.ts` with a generated projects overview and stale-repo filtering.
+  Updated tokenizer (simple plural handling), chat prompt, widget suggestions, fallback
+  text and RAG tests (15 tests).
+- Verified locally (production build, browser 1440 desktop): Nepali LSTM Negative 71.9%;
+  ASL sample B 97.3%; weather chart for Kathmandu and city search Paris; home header,
+  portrait name, no fig. 01, footer, resume download (PDF 135,489 bytes); chat retrieval
+  for based/live/likes/email/weather/projects; removed project URLs return 404.
+- Checks: tsc 0 errors, lint 0 errors (7 warnings), tests 15 passed, build passed.

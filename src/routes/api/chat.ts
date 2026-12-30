@@ -47,7 +47,7 @@ function provider() {
   return candidates.find((c) => c.key && c.key.trim().length > 10);
 }
 
-const SYSTEM_PROMPT = `You are the portfolio assistant for Sushma Karki. Answer questions about her background, education, skills, projects, learning journey, interests, GitHub and contact details.
+const SYSTEM_PROMPT = `You are the portfolio assistant for Sushma Karki. Answer questions about her background, where she is based, education, skills, projects and how she built them, learning journey, work experience, personal interests (including tea, coffee, books, movies, music, hiking, walking, staying active and exploring), GitHub and contact details.
 
 Rules:
 - Use only the CONTEXT below and the conversation. If the context does not contain the answer, say that the portfolio does not have that information yet. Do not guess.

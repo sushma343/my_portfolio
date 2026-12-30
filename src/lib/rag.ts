@@ -17,7 +17,8 @@ export function tokenize(text: string): string[] {
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, " ")
     .split(/[\s-]+/)
-    .filter((t) => t.length > 1 && !STOP.has(t));
+    .filter((t) => t.length > 1 && !STOP.has(t))
+    .map((t) => (t.length > 3 && t.endsWith("s") ? t.slice(0, -1) : t));
 }
 
 type Index = {
@@ -69,7 +70,7 @@ export function retrieve(chunks: KnowledgeChunk[], query: string, k = 4) {
 /** Fallback answer when no LLM key is configured: returns retrieved content, labelled. */
 export function buildGroundedAnswer(results: ReturnType<typeof retrieve>): string {
   if (results.length === 0) {
-    return "I could not find this in Sushma's portfolio knowledge base yet. Try asking about her background, skills, projects (MamaMate, sentiment analysis, movie recommendations, the Transformer translation model, feature engineering), or contact details.";
+    return "I could not find this in Sushma's portfolio knowledge base yet. Try asking about her background, skills, interests (tea, coffee, books, movies, music, hiking), projects (MamaMate, Nepali sentiment analysis, ASL classification, movie recommendations, the Transformer translation model, library management system, weather dashboard) or contact details.";
   }
   const lines = results.slice(0, 3).map((r) => `- ${r.chunk.text.trim().slice(0, 600)}`);
   return `Here is what I found in Sushma's portfolio knowledge base:\n\n${lines.join("\n\n")}\n\n(Answered from saved portfolio content. Connect an LLM API key to get a more natural reply.)`;

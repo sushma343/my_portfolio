@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navSections, person } from "@/content/site";
+import { navSections } from "@/content/site";
 import { RESUME_URL, type SiteSettings } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
@@ -104,12 +104,10 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
           className="flex min-w-0 items-baseline gap-2 font-semibold tracking-tight"
         >
           <span className="text-lg">
-            {person.name}
+            Portfolio
             <span className="text-brand">.</span>
           </span>
-          <span className="eyebrow hidden truncate text-muted-foreground xl:inline">
-            {person.shortIdentity}
-          </span>
+          <span className="eyebrow hidden truncate text-muted-foreground xl:inline">Home</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">

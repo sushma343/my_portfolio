@@ -5,6 +5,16 @@ export const Route = createFileRoute("/api/public/resume")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        const download = new URL(request.url).searchParams.get("download") === "1";
+        const configured = Boolean(
+          process.env["SUPABASE_URL"] && process.env["SUPABASE_PUBLISHABLE_KEY"],
+        );
+        if (!configured) {
+          return new Response(null, {
+            status: 302,
+            headers: { Location: "/resume.pdf", "Cache-Control": "public, max-age=300" },
+          });
+        }
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: settings } = await supabaseAdmin
           .from("site_settings")
@@ -22,7 +32,6 @@ export const Route = createFileRoute("/api/public/resume")({
           /[^A-Za-z0-9._ -]/g,
           "_",
         );
-        const download = new URL(request.url).searchParams.get("download") === "1";
         return new Response(data, {
           headers: {
             "Content-Type": "application/pdf",

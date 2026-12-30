@@ -1,0 +1,74 @@
+[
+  {
+    "id": "personal:profile",
+    "title": "Sushma Karki — profile, location, where she lives and is based",
+    "source": "Personal knowledge base",
+    "text": "Full name: Sushma Karki. Where is Sushma based? She is based in Kathmandu, Nepal. She lives in Kathmandu, Nepal. Location: Kathmandu, Nepal. Age: 23 (last shared). Sushma is a Computer Engineering graduate, aspiring AI/ML engineer and AI research enthusiast. She completed her Bachelor's degree in Computer Engineering at Kantipur City College, Putalisadak, Kathmandu, from 2022 to 2026. She is from Nepal."
+  },
+  {
+    "id": "personal:education",
+    "title": "Education background",
+    "source": "Personal knowledge base",
+    "text": "Sushma studied Computer Engineering for her bachelor's degree at Kantipur City College, Putalisadak, Kathmandu (Purbanchal University), from 2022 to 2026. Her academic interests include Artificial Intelligence, Machine Learning, Deep Learning, Natural Language Processing, Data Science, Software Engineering, Database Management Systems, Computer Vision, Generative AI and Large Language Models. She likes to learn concepts from the basics instead of memorising definitions or copying code."
+  },
+  {
+    "id": "personal:lifestyle",
+    "title": "What Sushma likes — tea, coffee, books, movies, music and nature",
+    "source": "Personal knowledge base",
+    "text": "Sushma likes tea and coffee. She enjoys reading books and watching movies. She loves listening to music. She likes nature, mountains, beautiful landscapes, hiking, walking, staying active, exploring new places, travelling and peaceful views such as sunrise. She enjoys outdoor sports and badminton. She also likes volunteering and social work, research, programming and learning new languages. What does Sushma like to do? She likes tea, coffee, books, movies, music, hiking, walking, staying active and exploring."
+  },
+  {
+    "id": "personal:technical-interests",
+    "title": "Technical interests and areas of exploration",
+    "source": "Personal knowledge base",
+    "text": "Sushma is especially interested in Artificial Intelligence and Machine Learning. Her areas of exploration include supervised and unsupervised learning, classification and regression, model evaluation, feature engineering, recommendation systems, neural networks, RNN, LSTM, Bi-LSTM, GRU, Transformers, Vision Transformers, fine-tuning pretrained models, LoRA and QLoRA. In NLP she is interested in text preprocessing, tokenization, sentiment analysis, word embeddings, language models, multilingual NLP and Nepali language processing. In Generative AI and LLMs she is interested in Large Language Models, Retrieval-Augmented Generation (RAG), vector databases, semantic search, embeddings, prompt engineering, AI-powered applications, LangChain and LangGraph."
+  },
+  {
+    "id": "personal:skills",
+    "title": "Technical skills and development tools",
+    "source": "Personal knowledge base",
+    "text": "Sushma works with Python, FastAPI, REST APIs, CRUD operations, Django, MongoDB, database integration, API development and testing. She also uses Git and GitHub, VS Code, Ubuntu Linux, Jupyter Notebook, Google Colab, Vercel and Next.js. She primarily works on Ubuntu Linux with VS Code, Python, virtual environments, Jupyter Notebooks and Git."
+  },
+  {
+    "id": "personal:career-goals",
+    "title": "Career goals",
+    "source": "Personal knowledge base",
+    "text": "Sushma wants to build a career in Artificial Intelligence and Machine Learning. Her goals are to become a capable AI/ML engineer, understand machine learning fundamentals, become skilled in deep learning and NLP, build practical AI-powered applications, understand and implement RAG systems, explore LLMs and Generative AI, develop research-oriented thinking, learn to read and implement research papers, build a strong technical portfolio, and become confident in technical interviews and software development. She wants genuine engineering ability rather than certificates or tutorial following."
+  },
+  {
+    "id": "personal:research-interests",
+    "title": "Research interests",
+    "source": "Personal knowledge base",
+    "text": "Sushma is interested in becoming a researcher in Artificial Intelligence. Her research interests include Natural Language Processing, Large Language Models, Retrieval-Augmented Generation, Generative AI, multilingual AI systems, Computer Vision, deep learning architectures, AI applications in healthcare and practical machine learning for real-world problems. She wants to understand how research ideas become working systems."
+  },
+  {
+    "id": "personal:learning-style",
+    "title": "How Sushma likes to learn and communicate",
+    "source": "Personal knowledge base",
+    "text": "Sushma prefers to start from the basics and move to advanced topics. She likes clear and simple explanations, structured learning paths, practical examples, step-by-step coding guidance, university-style documentation, comparison tables, MCQs, hands-on projects and honest feedback. She wants to understand the reason behind technical decisions, not only the final answer. She values honest, straightforward, respectful and practical communication, and she does not want exaggerated claims about her abilities."
+  },
+  {
+    "id": "personal:values",
+    "title": "Personal growth and values",
+    "source": "Personal knowledge base",
+    "text": "Beyond technology, Sushma is interested in personal growth. Her goals include becoming mentally stronger, improving physical health, developing consistency and discipline, building confidence, improving focus, managing screen time, creating healthier daily routines, becoming more independent, understanding life and human behaviour, keeping hope and a positive outlook, and balancing life with career goals. She appreciates philosophy, spirituality, different cultures and religious traditions. She likes peaceful environments and spending time in nature."
+  },
+  {
+    "id": "personal:experience",
+    "title": "Internships, programs and leadership experience",
+    "source": "Resume",
+    "text": "From her resume: Data Analysis and Research Intern at PB Group (April 2026 to May 2026), where she cleaned, organised and interpreted datasets and helped with basic reporting. She joined AI for Governance and Public Good, Project Aabaha (May 2026, 6-week hybrid program) on AI governance, data governance, civic tech and responsible AI. She is an AI Learning Scholar at She Plus Tech Community (2026 to present). She completed a 40-hour MERN stack workshop at Kantipur City College with Broadway Infosys (2025). She was a Data Fellow at Code for Nepal (February 2025 to April 2026). She is an Executive Member of SDSN Club (January 2025 to present) and was Gender Justice Lead. She was a General Member of Code For Change (2023 to 2024), a volunteer at the International Conference on Gender Justice (2023) and an SDG Ambassador at Kantipur City College."
+  },
+  {
+    "id": "personal:other-projects",
+    "title": "Earlier projects on Sushma's resume",
+    "source": "Resume",
+    "text": "Besides her main portfolio projects, Sushma's resume lists: Porta De Casa, an IoT smart door lock project with sensors for security and real-time monitoring (2024, exhibited at KCC Exhibition in August 2024); Smart Parking System, a computer vision project to detect and monitor parking space availability (2025); a Student Attendance System written in C++; and beginner machine learning projects practising data cleaning, preprocessing, training, prediction, evaluation and plotting with pandas, NumPy and Matplotlib."
+  },
+  {
+    "id": "personal:contact",
+    "title": "Contact and links",
+    "source": "Personal knowledge base",
+    "text": "You can contact Sushma by email at sushmakarki961@gmail.com. GitHub: https://github.com/sushma343. LinkedIn: https://linkedin.com/in/sushma-karki-359429320. Location: Kathmandu, Nepal. She is open to conversations about AI and machine learning, opportunities and collaboration."
+  }
+]

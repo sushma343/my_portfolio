@@ -9,6 +9,7 @@ import {
 } from "./site";
 import { curatedProjects } from "./projects";
 import { syncedRepos } from "./synced-repos";
+import personalKnowledge from "../../rag/personal-knowledge.json";
 
 /**
  * Central knowledge base for the portfolio assistant.
@@ -83,6 +84,26 @@ function personalChunks(): KnowledgeChunk[] {
   ];
 }
 
+function personalKnowledgeChunks(): KnowledgeChunk[] {
+  return personalKnowledge.map((c) => ({
+    id: c.id,
+    title: c.title,
+    source: c.source,
+    text: c.text,
+  }));
+}
+
+function projectOverviewChunk(): KnowledgeChunk {
+  return {
+    id: "projects:overview",
+    title: "Projects overview",
+    source: "Projects",
+    text: `Sushma's portfolio projects: ${curatedProjects
+      .map((p) => `${p.title} (${p.category}) — ${p.short_description}`)
+      .join(" ")}`,
+  };
+}
+
 function projectChunks(): KnowledgeChunk[] {
   return curatedProjects.flatMap((p) => {
     const base: KnowledgeChunk = {
@@ -132,7 +153,8 @@ function projectChunks(): KnowledgeChunk[] {
 function repoChunks(): KnowledgeChunk[] {
   return syncedRepos.flatMap((r) => {
     const p = curatedProjects.find((x) => x.slug === r.slug);
-    const title = p?.title ?? r.repo;
+    if (!p) return [];
+    const title = p.title;
     const text = [
       `GitHub repository for ${title}: ${r.repo}.`,
       r.description ? `Repository description: ${r.description}.` : "",
@@ -156,6 +178,8 @@ function repoChunks(): KnowledgeChunk[] {
 
 export const knowledgeBase: KnowledgeChunk[] = [
   ...personalChunks(),
+  ...personalKnowledgeChunks(),
+  projectOverviewChunk(),
   ...projectChunks(),
   ...repoChunks(),
 ];
