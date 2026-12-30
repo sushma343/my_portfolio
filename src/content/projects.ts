@@ -7,7 +7,9 @@ import type { Project } from "@/lib/portfolio";
  */
 const STAMP = "2026-12-30T00:00:00.000Z";
 
-function project(p: Omit<Project, "created_at" | "updated_at" | "thumbnail_url" | "demo_url">): Project {
+function project(
+  p: Omit<Project, "created_at" | "updated_at" | "thumbnail_url" | "demo_url">,
+): Project {
   return { thumbnail_url: "", demo_url: "", created_at: STAMP, updated_at: STAMP, ...p };
 }
 
@@ -21,7 +23,17 @@ export const curatedProjects: Project[] = [
       "A Django maternal-care platform with pregnancy tracking, wellness tools, and an assistant that answers from 600 trusted health text chunks.",
     full_description:
       "MamaMate is a maternal care web application for pregnant women and hospital staff. It combines pregnancy tracking, daily wellness plans, mood check-ins, hospital visit records, report insights, doctor chat, a community forum and an AI assistant in one Django project.\n\nThe assistant uses Retrieval-Augmented Generation. It retrieves matching passages from a knowledge base of 600 text chunks collected from public health pages, shows the real source links, applies safety rules before any model call, and falls back to a built-in guide when no model API key is available.",
-    technologies: ["Python", "Django", "Django REST Framework", "SQLite", "PostgreSQL", "RAG", "xAI Grok", "Groq", "ChromaDB"],
+    technologies: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "SQLite",
+      "PostgreSQL",
+      "RAG",
+      "xAI Grok",
+      "Groq",
+      "ChromaDB",
+    ],
     cover_style: "retrieval",
     github_url: "https://github.com/sushma343/MamaMate-Pregnancy-Companion",
     project_status: "completed",
@@ -30,7 +42,14 @@ export const curatedProjects: Project[] = [
     display_order: 1,
     notice:
       "MamaMate gives general health information only. It does not diagnose, prescribe or replace a doctor.",
-    workflow_steps: ["User question", "Retrieve matching chunks", "Safety rules check", "Build prompt with sources", "LLM answer or built-in fallback", "Show answer with source links"],
+    workflow_steps: [
+      "User question",
+      "Retrieve matching chunks",
+      "Safety rules check",
+      "Build prompt with sources",
+      "LLM answer or built-in fallback",
+      "Show answer with source links",
+    ],
     sections: [
       {
         title: "Problem Statement",
@@ -95,7 +114,15 @@ export const curatedProjects: Project[] = [
     display_order: 2,
     notice:
       "This is a baseline model. The reported 29.58% test accuracy is close to chance for four classes. LSTM, Bi-LSTM, GRU and fine-tuned transformer runs are not in the inspected notebook and are listed as future work, not results.",
-    workflow_steps: ["Load tweets", "Clean text", "Tokenize and stem", "Build vocabulary", "Pad sequences", "Train RNN", "Evaluate on test split"],
+    workflow_steps: [
+      "Load tweets",
+      "Clean text",
+      "Tokenize and stem",
+      "Build vocabulary",
+      "Pad sequences",
+      "Train RNN",
+      "Evaluate on test split",
+    ],
     sections: [
       {
         title: "Problem Statement",
@@ -152,7 +179,15 @@ export const curatedProjects: Project[] = [
     is_featured: true,
     display_order: 3,
     notice: "",
-    workflow_steps: ["Load movies and ratings", "Build user-item matrix", "Measure sparsity", "Mean-centre ratings", "Cosine similarity between items", "Predict unseen ratings", "Return top 10"],
+    workflow_steps: [
+      "Load movies and ratings",
+      "Build user-item matrix",
+      "Measure sparsity",
+      "Mean-centre ratings",
+      "Cosine similarity between items",
+      "Predict unseen ratings",
+      "Return top 10",
+    ],
     sections: [
       {
         title: "Problem Statement",
@@ -191,7 +226,7 @@ export const curatedProjects: Project[] = [
     short_description:
       "A full encoder-decoder Transformer written in PyTorch, with custom attention, positional encoding and greedy decoding, trained to translate English sentences into Nepali.",
     full_description:
-      "In this project I implemented the Transformer architecture from the paper \"Attention Is All You Need\" without a translation library. The notebook contains the building blocks: scaled dot-product attention, multi-head attention, a feed-forward network, positional encoding, an encoder stack, a decoder stack and a final output layer.\n\nThe model is trained on a small English-Nepali sentence dataset and translates short sentences with greedy decoding. For example, \"he is a teacher\" becomes \"उनी शिक्षक हुन्\".",
+      'In this project I implemented the Transformer architecture from the paper "Attention Is All You Need" without a translation library. The notebook contains the building blocks: scaled dot-product attention, multi-head attention, a feed-forward network, positional encoding, an encoder stack, a decoder stack and a final output layer.\n\nThe model is trained on a small English-Nepali sentence dataset and translates short sentences with greedy decoding. For example, "he is a teacher" becomes "उनी शिक्षक हुन्".',
     technologies: ["Python", "PyTorch", "Jupyter Notebook"],
     cover_style: "grid",
     github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
@@ -199,8 +234,16 @@ export const curatedProjects: Project[] = [
     is_published: true,
     is_featured: true,
     display_order: 4,
-    notice: "Trained on a very small dataset for learning purposes. It translates short simple sentences only.",
-    workflow_steps: ["Sentence pairs", "Vocabulary and special tokens", "Encoder stack", "Decoder stack with masking", "Train with cross-entropy loss", "Greedy decoding"],
+    notice:
+      "Trained on a very small dataset for learning purposes. It translates short simple sentences only.",
+    workflow_steps: [
+      "Sentence pairs",
+      "Vocabulary and special tokens",
+      "Encoder stack",
+      "Decoder stack with masking",
+      "Train with cross-entropy loss",
+      "Greedy decoding",
+    ],
     sections: [
       {
         title: "Objectives",
@@ -212,7 +255,7 @@ export const curatedProjects: Project[] = [
       },
       {
         title: "Decoding and Example",
-        body: "generate_text encodes the source sentence, masks padding, then generates one token at a time. Padding and start tokens are blocked from being chosen. Output for \"he is a teacher\" was \"उनी शिक्षक हुन्\" (step 1: उनी, step 2: शिक्षक, step 3: हुन्, step 4: EOS).",
+        body: 'generate_text encodes the source sentence, masks padding, then generates one token at a time. Padding and start tokens are blocked from being chosen. Output for "he is a teacher" was "उनी शिक्षक हुन्" (step 1: उनी, step 2: शिक्षक, step 3: हुन्, step 4: EOS).',
       },
       {
         title: "Limitations",
@@ -223,7 +266,11 @@ export const curatedProjects: Project[] = [
         body: "- Use a larger English-Nepali parallel corpus\n- Tune with learning-rate warm-up and label smoothing\n- Add BLEU evaluation and beam search decoding\n- Save the model weights for reuse in a simple web demo",
       },
     ],
-    metrics: [{ label: "Model dimensions", value: "128" }, { label: "Attention heads", value: "4" }, { label: "Training epochs", value: "300" }],
+    metrics: [
+      { label: "Model dimensions", value: "128" },
+      { label: "Attention heads", value: "4" },
+      { label: "Training epochs", value: "300" },
+    ],
     screenshots: [],
   }),
 
@@ -243,7 +290,14 @@ export const curatedProjects: Project[] = [
     is_published: true,
     is_featured: true,
     display_order: 5,
-    workflow_steps: ["Load data", "Clean and check outliers", "Encode and scale features", "Explore relationships", "Cross-validate models vs baseline", "Recommend by interest and genre"],
+    workflow_steps: [
+      "Load data",
+      "Clean and check outliers",
+      "Encode and scale features",
+      "Explore relationships",
+      "Cross-validate models vs baseline",
+      "Recommend by interest and genre",
+    ],
     sections: [
       {
         title: "Dataset",
@@ -294,8 +348,15 @@ export const curatedProjects: Project[] = [
     is_published: true,
     is_featured: false,
     display_order: 6,
-    notice: "Uses the free Open-Meteo API and needs no API key. Forecast accuracy depends on Open-Meteo.",
-    workflow_steps: ["Set Kathmandu coordinates", "Request last 7 days", "Parse daily data", "Save data.csv", "Plot temperatures"],
+    notice:
+      "Uses the free Open-Meteo API and needs no API key. Forecast accuracy depends on Open-Meteo.",
+    workflow_steps: [
+      "Set Kathmandu coordinates",
+      "Request last 7 days",
+      "Parse daily data",
+      "Save data.csv",
+      "Plot temperatures",
+    ],
     sections: [
       {
         title: "Features",
@@ -327,7 +388,13 @@ export const curatedProjects: Project[] = [
     is_featured: false,
     display_order: 7,
     notice: "",
-    workflow_steps: ["Load data", "Handle missing values", "Create features", "Group and plot", "Read patterns"],
+    workflow_steps: [
+      "Load data",
+      "Handle missing values",
+      "Create features",
+      "Group and plot",
+      "Read patterns",
+    ],
     sections: [
       {
         title: "What I Did",

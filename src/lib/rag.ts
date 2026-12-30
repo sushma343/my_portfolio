@@ -60,7 +60,10 @@ export function retrieve(chunks: KnowledgeChunk[], query: string, k = 4) {
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, k)
-    .map((s) => ({ chunk: { id: s.chunk.id, title: s.chunk.title, text: s.chunk.text, source: s.chunk.source }, score: s.score }));
+    .map((s) => ({
+      chunk: { id: s.chunk.id, title: s.chunk.title, text: s.chunk.text, source: s.chunk.source },
+      score: s.score,
+    }));
 }
 
 /** Fallback answer when no LLM key is configured: returns retrieved content, labelled. */

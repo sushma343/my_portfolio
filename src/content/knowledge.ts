@@ -1,4 +1,12 @@
-import { about, education, learning, learningNow, person, personalInterests, skillGroups } from "./site";
+import {
+  about,
+  education,
+  learning,
+  learningNow,
+  person,
+  personalInterests,
+  skillGroups,
+} from "./site";
 import { curatedProjects } from "./projects";
 
 /**
@@ -15,7 +23,10 @@ export type KnowledgeChunk = {
 
 function personalChunks(): KnowledgeChunk[] {
   const edu = education
-    .map((e) => `${e.degree} at ${e.institution}, ${e.location} (${e.period}), status: ${e.status}. ${e.summary}`)
+    .map(
+      (e) =>
+        `${e.degree} at ${e.institution}, ${e.location} (${e.period}), status: ${e.status}. ${e.summary}`,
+    )
     .join(" ");
   return [
     {
@@ -84,7 +95,9 @@ function projectChunks(): KnowledgeChunk[] {
         `Technologies: ${p.technologies.join(", ")}.`,
         p.github_url ? `GitHub: ${p.github_url}` : "",
         p.notice ? `Notice: ${p.notice}` : "",
-        p.metrics.length ? `Key numbers: ${p.metrics.map((m) => `${m.label} ${m.value}`).join("; ")}.` : "",
+        p.metrics.length
+          ? `Key numbers: ${p.metrics.map((m) => `${m.label} ${m.value}`).join("; ")}.`
+          : "",
       ]
         .filter(Boolean)
         .join(" "),

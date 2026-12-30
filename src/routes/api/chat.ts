@@ -17,11 +17,31 @@ const bodySchema = z.object({
 /** OpenAI-compatible providers, in order of preference. Only a server-side env key is used. */
 function provider() {
   const candidates = [
-    { key: process.env["LLM_API_KEY"], base: process.env["LLM_BASE_URL"] ?? "https://api.openai.com/v1", model: process.env["LLM_MODEL"] ?? "gpt-4o-mini" },
-    { key: process.env["GROQ_API_KEY"], base: "https://api.groq.com/openai/v1", model: process.env["GROQ_MODEL"] ?? "llama-3.3-70b-versatile" },
-    { key: process.env["OPENROUTER_API_KEY"], base: "https://openrouter.ai/api/v1", model: process.env["OPENROUTER_MODEL"] ?? "openai/gpt-4o-mini" },
-    { key: process.env["OPENAI_API_KEY"], base: "https://api.openai.com/v1", model: process.env["OPENAI_MODEL"] ?? "gpt-4o-mini" },
-    { key: process.env["XAI_API_KEY"], base: "https://api.x.ai/v1", model: process.env["XAI_MODEL"] ?? "grok-3-mini" },
+    {
+      key: process.env["LLM_API_KEY"],
+      base: process.env["LLM_BASE_URL"] ?? "https://api.openai.com/v1",
+      model: process.env["LLM_MODEL"] ?? "gpt-4o-mini",
+    },
+    {
+      key: process.env["GROQ_API_KEY"],
+      base: "https://api.groq.com/openai/v1",
+      model: process.env["GROQ_MODEL"] ?? "llama-3.3-70b-versatile",
+    },
+    {
+      key: process.env["OPENROUTER_API_KEY"],
+      base: "https://openrouter.ai/api/v1",
+      model: process.env["OPENROUTER_MODEL"] ?? "openai/gpt-4o-mini",
+    },
+    {
+      key: process.env["OPENAI_API_KEY"],
+      base: "https://api.openai.com/v1",
+      model: process.env["OPENAI_MODEL"] ?? "gpt-4o-mini",
+    },
+    {
+      key: process.env["XAI_API_KEY"],
+      base: "https://api.x.ai/v1",
+      model: process.env["XAI_MODEL"] ?? "grok-3-mini",
+    },
   ];
   return candidates.find((c) => c.key && c.key.trim().length > 10);
 }
@@ -50,12 +70,18 @@ export const Route = createFileRoute("/api/chat")({
         if (!last) return Response.json({ error: "Question is empty." }, { status: 400 });
 
         const results = retrieve(knowledgeBase, last.content, 5);
-        const context = results.map((r, i) => `[${i + 1}] ${r.title}\n${r.chunk.text}`).join("\n\n");
+        const context = results
+          .map((r, i) => `[${i + 1}] ${r.title}\n${r.chunk.text}`)
+          .join("\n\n");
         const sources = [...new Set(results.slice(0, 3).map((r) => r.chunk.source))];
 
         const p = provider();
         if (!p) {
-          return Response.json({ answer: buildGroundedAnswer(results), sources, mode: "retrieval" });
+          return Response.json({
+            answer: buildGroundedAnswer(results),
+            sources,
+            mode: "retrieval",
+          });
         }
 
         try {
@@ -67,7 +93,10 @@ export const Route = createFileRoute("/api/chat")({
               temperature: 0.2,
               max_tokens: 500,
               messages: [
-                { role: "system", content: `${SYSTEM_PROMPT}\n\nCONTEXT:\n${context || "(no matching content)"}` },
+                {
+                  role: "system",
+                  content: `${SYSTEM_PROMPT}\n\nCONTEXT:\n${context || "(no matching content)"}`,
+                },
                 ...data.messages.slice(-8),
               ],
             }),
@@ -80,7 +109,11 @@ export const Route = createFileRoute("/api/chat")({
           return Response.json({ answer, sources, mode: "llm" });
         } catch (error) {
           console.error("[chat] LLM call failed", error instanceof Error ? error.message : error);
-          return Response.json({ answer: buildGroundedAnswer(results), sources, mode: "retrieval" });
+          return Response.json({
+            answer: buildGroundedAnswer(results),
+            sources,
+            mode: "retrieval",
+          });
         }
       },
     },

@@ -62,7 +62,15 @@ export const skillGroups = [
   },
   {
     title: "Data & NLP",
-    items: ["pandas", "NumPy", "Matplotlib", "Seaborn", "Tokenization", "TF-IDF", "Feature Engineering"],
+    items: [
+      "pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Tokenization",
+      "TF-IDF",
+      "Feature Engineering",
+    ],
   },
   {
     title: "Backend Development",
@@ -78,7 +86,13 @@ export const skillGroups = [
   },
   {
     title: "Generative AI",
-    items: ["Large Language Models", "Retrieval-Augmented Generation", "Hugging Face", "LangChain", "Prompt Engineering"],
+    items: [
+      "Large Language Models",
+      "Retrieval-Augmented Generation",
+      "Hugging Face",
+      "LangChain",
+      "Prompt Engineering",
+    ],
   },
   {
     title: "Developer Tools",
@@ -89,7 +103,12 @@ export const skillGroups = [
 /** Technologies she is exploring right now, not yet claimed as experience. */
 export const learningNow = {
   title: "Currently exploring",
-  items: ["Fine-tuning transformer models", "RAG evaluation", "Computer vision for sign language", "Model deployment"],
+  items: [
+    "Fine-tuning transformer models",
+    "RAG evaluation",
+    "Computer vision for sign language",
+    "Model deployment",
+  ],
 } as const;
 
 export const learning = {
@@ -116,10 +135,16 @@ export const learning = {
 } as const;
 
 export const personalInterests = [
-  { title: "Hiking", body: "Walking in the hills around the Kathmandu valley and discovering new places." },
+  {
+    title: "Hiking",
+    body: "Walking in the hills around the Kathmandu valley and discovering new places.",
+  },
   { title: "Badminton", body: "A regular game to clear my head and stay active." },
   { title: "Music", body: "Music helps me focus while I study and build projects." },
-  { title: "Learning new things", body: "I like trying new tools and ideas, and understanding how they work inside." },
+  {
+    title: "Learning new things",
+    body: "I like trying new tools and ideas, and understanding how they work inside.",
+  },
 ] as const;
 
 export const education = [

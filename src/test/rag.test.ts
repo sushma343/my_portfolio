@@ -10,7 +10,9 @@ describe("portfolio assistant retrieval", () => {
 
   it("answers personal questions from the profile chunk", () => {
     const res = retrieve(knowledgeBase, "Who is Sushma Karki and where are her GitHub links?", 3);
-    expect(res.some((r) => r.chunk.id === "person:profile" || r.chunk.id === "person:contact")).toBe(true);
+    expect(
+      res.some((r) => r.chunk.id === "person:profile" || r.chunk.id === "person:contact"),
+    ).toBe(true);
   });
 
   it("says when nothing matches instead of inventing an answer", () => {
@@ -21,7 +23,11 @@ describe("portfolio assistant retrieval", () => {
 
   it("keeps every project in the knowledge base", () => {
     const ids = knowledgeBase.map((c) => c.id);
-    for (const slug of ["mamamate-pregnancy-companion", "sentiment-analysis-rnn", "movie-recommendation-system"]) {
+    for (const slug of [
+      "mamamate-pregnancy-companion",
+      "sentiment-analysis-rnn",
+      "movie-recommendation-system",
+    ]) {
       expect(ids).toContain(`project:${slug}`);
     }
   });

@@ -41,7 +41,10 @@ export function ChatWidget() {
     if (!question || loading) return;
     setError(null);
     setInput("");
-    const history: Msg[] = [...messages.filter((m) => m !== WELCOME), { role: "user", content: question }];
+    const history: Msg[] = [
+      ...messages.filter((m) => m !== WELCOME),
+      { role: "user", content: question },
+    ];
     setMessages([...messages, { role: "user", content: question }]);
     setLoading(true);
     try {
@@ -80,7 +83,11 @@ export function ChatWidget() {
         aria-expanded={open}
         className="fixed bottom-5 right-5 z-50 inline-flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-primary/90"
       >
-        {open ? <X className="size-5" aria-hidden /> : <MessageSquare className="size-5" aria-hidden />}
+        {open ? (
+          <X className="size-5" aria-hidden />
+        ) : (
+          <MessageSquare className="size-5" aria-hidden />
+        )}
       </button>
 
       {open ? (
@@ -130,7 +137,10 @@ export function ChatWidget() {
               </div>
             ) : null}
             {error ? (
-              <p role="alert" className="rounded-sm border border-destructive/40 bg-background px-3 py-2 text-xs text-destructive">
+              <p
+                role="alert"
+                className="rounded-sm border border-destructive/40 bg-background px-3 py-2 text-xs text-destructive"
+              >
                 {error}
               </p>
             ) : null}
