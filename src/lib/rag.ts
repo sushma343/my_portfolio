@@ -7,7 +7,7 @@ import type { KnowledgeChunk } from "@/content/knowledge";
  */
 
 const STOP = new Set(
-  "a an the and or of to in on for with is are was were be been am do does did what which who whom how when where why tell me about you your yours i my can could would should please give show explain describe list does did it its this that these those from as at by has have had not no yes there their them they he she his her sushma karki".split(
+  "a an the and or of to in on for with is are was were be been am do does did what which who whom how when where why tell me about you your yours yourself herself himself themselves i my can could would should please give show explain describe list does did it its this that these those from as at by has have had not no yes there their them they he she his her".split(
     " ",
   ),
 );

@@ -207,3 +207,10 @@ project content, a grounded portfolio assistant, and Vercel-ready build. Push th
   portrait name, no fig. 01, footer, resume download (PDF 135,489 bytes); chat retrieval
   for based/live/likes/email/weather/projects; removed project URLs return 404.
 - Checks: tsc 0 errors, lint 0 errors (7 warnings), tests 15 passed, build passed.
+
+### Chat retrieval fix (2026-12-31)
+
+- Removed `sushma` and `karki` from the stop words so "Who is Sushma Karki?" retrieves
+  profile chunks. Added a fallback to the profile when a question has only stop words.
+- Added study/hobbies/books wording to the personal knowledge base. Live chat now answers
+  based/live/study/books/movies/contact questions.

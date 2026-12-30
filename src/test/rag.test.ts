@@ -49,6 +49,13 @@ describe("portfolio assistant retrieval", () => {
     expect(based[0]?.chunk.id).toBe("personal:profile");
     const live = retrieve(knowledgeBase, "Where does Sushma live?", 3);
     expect(live[0]?.chunk.id).toBe("personal:profile");
+    const who = retrieve(knowledgeBase, "Who is Sushma Karki?", 3);
+    expect(who.length).toBeGreaterThan(0);
+    expect(["person:profile", "personal:profile"]).toContain(who[0]?.chunk.id);
+    const study = retrieve(knowledgeBase, "What did she study?", 3);
+    expect(study.some((r) => r.chunk.id === "personal:education")).toBe(true);
+    const hobbies = retrieve(knowledgeBase, "What are her hobbies?", 3);
+    expect(hobbies[0]?.chunk.id).toBe("personal:lifestyle");
   });
 
   it("drops common stop words when tokenizing", () => {

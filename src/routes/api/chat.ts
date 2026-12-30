@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { knowledgeBase } from "@/content/knowledge";
-import { buildGroundedAnswer, retrieve } from "@/lib/rag";
+import { buildGroundedAnswer, retrieve, tokenize } from "@/lib/rag";
 
 const bodySchema = z.object({
   messages: z
@@ -70,7 +70,12 @@ export const Route = createFileRoute("/api/chat")({
         const last = data.messages.filter((m) => m.role === "user").at(-1);
         if (!last) return Response.json({ error: "Question is empty." }, { status: 400 });
 
-        const results = retrieve(knowledgeBase, last.content, 5);
+        // Questions made only of common words (for example "Who is she?") still
+        // get the profile and personal facts instead of an empty context.
+        let results = retrieve(knowledgeBase, last.content, 5);
+        if (results.length === 0 && tokenize(last.content).length === 0) {
+          results = retrieve(knowledgeBase, "Sushma Karki profile", 5);
+        }
         const context = results
           .map((r, i) => `[${i + 1}] ${r.chunk.title}\n${r.chunk.text}`)
           .join("\n\n");
