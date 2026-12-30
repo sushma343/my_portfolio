@@ -25,9 +25,10 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Refresh src/content/synced-repos.ts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Optional: add a repo-scoped token secret to read the private
-          # WomenInAnimation2026 repository. Without it those entries are skipped.
+          GITHUB_TOKEN: ${{ secrets.KNOWLEDGE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Optional: add a secret named KNOWLEDGE_TOKEN with read access to the
+          # WomenInAnimation2026 repository to include its folders. Without it,
+          # those entries are skipped and public repositories still sync.
           GITHUB_BRANCH: sushma
         run: bun run sync:knowledge
       - name: Commit changes when content changed

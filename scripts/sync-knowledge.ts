@@ -39,13 +39,26 @@ function headers(accept = "application/vnd.github+json"): Record<string, string>
   return h;
 }
 
-/** Parses https://github.com/owner/repo(/tree/branch/...)? into owner, repo and branch. */
+/** Parses https://github.com/owner/repo(/tree/branch/sub/path)? into owner, repo and branch. */
 function parseRepoUrl(url: string): { owner: string; repo: string; branch: string | null } | null {
-  const m = /^https?:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/tree\/([^/]+))?\/?$/i.exec(
-    url.trim(),
-  );
-  if (!m) return null;
-  return { owner: m[1], repo: m[2], branch: m[3] ?? null };
+  let path: string;
+  try {
+    path = new URL(url.trim()).pathname;
+  } catch {
+    return null;
+  }
+  const parts = path
+    .split("/")
+    .filter(Boolean)
+    .map((p) => decodeURIComponent(p));
+  if (parts.length < 2) return null;
+  const [owner, repo, kind, branch] = parts;
+  if (!owner || !repo) return null;
+  return {
+    owner,
+    repo: repo.replace(/\.git$/, ""),
+    branch: kind === "tree" && branch ? branch : null,
+  };
 }
 
 function cleanReadme(text: string): string {
@@ -122,8 +135,18 @@ async function syncProject(url: string, slug: string, title: string): Promise<Re
 async function main() {
   console.log(`Syncing ${curatedProjects.length} projects from GitHub...`);
   const infos: RepoInfo[] = [];
+  const seen = new Set<string>();
   for (const p of curatedProjects) {
     if (!p.github_url) continue;
+    const parsed = parseRepoUrl(p.github_url);
+    if (!parsed) {
+      console.warn(`- skip ${p.title}: not a GitHub URL (${p.github_url})`);
+      continue;
+    }
+    // Several projects can live in one branch (for example course repositories).
+    const key = `${parsed.owner}/${parsed.repo}@${parsed.branch ?? ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     const info = await syncProject(p.github_url, p.slug, p.title);
     if (info) infos.push(info);
   }
