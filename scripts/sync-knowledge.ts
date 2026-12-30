@@ -9,7 +9,8 @@
  *   GITHUB_TOKEN  - raises API rate limits and allows private repositories
  *   GITHUB_BRANCH - branch to read for repositories owned by WomenInAnimation2026 (default: sushma)
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { curatedProjects } from "../src/content/projects";
@@ -169,6 +170,9 @@ export type SyncedRepo = {
 export const syncedRepos: SyncedRepo[] = ${JSON.stringify(infos, null, 2)};
 `;
   writeFileSync(out, body);
+  // Keep the generated file in the project's Prettier format, so lint stays green.
+  const prettier = join(root, "node_modules", ".bin", "prettier");
+  if (existsSync(prettier)) execFileSync(prettier, ["--write", out], { stdio: "ignore" });
   console.log(`Wrote ${infos.length} repositories to src/content/synced-repos.ts`);
 }
 
