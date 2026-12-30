@@ -37,3 +37,6 @@ dist-ssr
 # Local working copies and chat attachments
 extracted/
 .cloud-attachments/
+
+# Vercel CLI local link
+.vercel
