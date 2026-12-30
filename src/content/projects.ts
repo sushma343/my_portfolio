@@ -110,8 +110,8 @@ export const curatedProjects: Project[] = [
     github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
     project_status: "completed",
     is_published: true,
-    is_featured: true,
-    display_order: 2,
+    is_featured: false,
+    display_order: 7,
     notice:
       "This is a baseline model. The reported 29.58% test accuracy is close to chance for four classes. LSTM, Bi-LSTM, GRU and fine-tuned transformer runs are not in the inspected notebook and are listed as future work, not results.",
     workflow_steps: [
@@ -177,7 +177,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: true,
-    display_order: 3,
+    display_order: 4,
     notice: "",
     workflow_steps: [
       "Load movies and ratings",
@@ -233,7 +233,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: true,
-    display_order: 4,
+    display_order: 5,
     notice:
       "Trained on a very small dataset for learning purposes. It translates short simple sentences only.",
     workflow_steps: [
@@ -288,8 +288,8 @@ export const curatedProjects: Project[] = [
     github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
     project_status: "completed",
     is_published: true,
-    is_featured: true,
-    display_order: 5,
+    is_featured: false,
+    display_order: 6,
     workflow_steps: [
       "Load data",
       "Clean and check outliers",
@@ -347,7 +347,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 6,
+    display_order: 10,
     notice:
       "Uses the free Open-Meteo API and needs no API key. Forecast accuracy depends on Open-Meteo.",
     workflow_steps: [
@@ -386,7 +386,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 7,
+    display_order: 11,
     notice: "",
     workflow_steps: [
       "Load data",
@@ -424,7 +424,7 @@ export const curatedProjects: Project[] = [
     project_status: "completed",
     is_published: true,
     is_featured: false,
-    display_order: 8,
+    display_order: 12,
     notice: "",
     workflow_steps: ["Read the task", "Write the code", "Run and check output"],
     sections: [
@@ -434,6 +434,262 @@ export const curatedProjects: Project[] = [
       },
     ],
     metrics: [{ label: "Notebooks", value: "18" }],
+    screenshots: [],
+  }),
+
+  project({
+    id: "nepali-sentiment-analysis",
+    title: "Nepali Sentiment Analysis — RNN, LSTM, Bi-LSTM, GRU & XLM-RoBERTa",
+    slug: "nepali-sentiment-analysis",
+    category: "NLP · Deep Learning",
+    short_description:
+      "A Nepali text sentiment classifier that compares four recurrent models with a fine-tuned XLM-RoBERTa transformer on a cleaned Nepali dataset.",
+    full_description:
+      "This project classifies Nepali text into three sentiment classes. The first notebook loads, explores and cleans the Nepali data, then splits it into train, validation and test files. The second notebook trains and compares five models on the same split: RNN, LSTM, Bi-LSTM, GRU and a fine-tuned XLM-RoBERTa transformer.\n\nEach model saves its scores, training history and predictions in the results folder. XLM-RoBERTa trained on Google Colab gives the best test accuracy at 80.21%.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "XLM-RoBERTa",
+      "pandas",
+      "Jupyter Notebook",
+      "Google Colab",
+    ],
+    cover_style: "tokens",
+    github_url:
+      "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma/Nepali%20Sentiment%20Analysis",
+    project_status: "completed",
+    is_published: true,
+    is_featured: true,
+    display_order: 2,
+    notice:
+      "Scores are from the saved result files in the repository. The test set has 384 rows, so small changes can move accuracy by about 0.3%. XLM-RoBERTa was trained on Google Colab.",
+    workflow_steps: [
+      "Load Nepali text",
+      "Clean and label data",
+      "Split train, validation and test",
+      "Train RNN, LSTM, Bi-LSTM and GRU",
+      "Fine-tune XLM-RoBERTa",
+      "Compare accuracy and F1 scores",
+    ],
+    sections: [
+      {
+        title: "Dataset",
+        body: "A Nepali text dataset with 2,558 cleaned rows and three class labels (0, 1, 2). The data is split into 1,790 training rows, 384 validation rows and 384 test rows. Text is in Devanagari script, for example news and social media sentences about the stock market and daily life.",
+      },
+      {
+        title: "Preprocessing",
+        body: "- Load and inspect the raw text\n- Drop missing values and duplicates\n- Clean text and keep Nepali characters\n- Encode the three class labels\n- Save clean_data.csv and the train, validation and test splits",
+      },
+      {
+        title: "Models Trained",
+        body: "- RNN, LSTM, Bi-LSTM and GRU built in PyTorch\n- XLM-RoBERTa fine-tuned on Google Colab for the transformer comparison\n- All models use the same train, validation and test files",
+      },
+      {
+        title: "Results",
+        body: "Test set: 384 rows.\n\n| Model | Accuracy | Macro F1 | Weighted F1 |\n|---|---:|---:|---:|\n| RNN | 72.40% | 0.586 | 0.700 |\n| LSTM | 75.26% | 0.652 | 0.745 |\n| Bi-LSTM | 73.18% | 0.645 | 0.730 |\n| GRU | 72.14% | 0.635 | 0.725 |\n| XLM-RoBERTa | 80.21% | 0.701 | 0.790 |\n\nXLM-RoBERTa has the best accuracy and F1 on this test set. LSTM is the best of the recurrent models.",
+      },
+      {
+        title: "Limitations",
+        body: "- The dataset is small (2,558 rows), so the test split has only 384 rows\n- Labels are numeric in the data files; the notebooks map them to sentiment names\n- XLM-RoBERTa needs a GPU or Colab to train in good time",
+      },
+      {
+        title: "Future Improvements",
+        body: "- Add more Nepali data from news and social media\n- Try Nepali BERT models and data augmentation\n- Add error analysis for each class and a small demo app",
+      },
+    ],
+    metrics: [
+      { label: "Cleaned rows", value: "2,558" },
+      { label: "Models compared", value: "5" },
+      { label: "Best accuracy (XLM-RoBERTa)", value: "80.21%" },
+      { label: "Macro F1 (XLM-RoBERTa)", value: "0.701" },
+    ],
+    screenshots: [],
+  }),
+
+  project({
+    id: "asl-hand-detection-classification",
+    title: "ASL Hand Detection & Alphabet Classification",
+    slug: "asl-hand-detection-classification",
+    category: "Computer Vision · Deep Learning",
+    short_description:
+      "A two-stage computer vision system: YOLOv8n finds the hand in a frame, then a custom CNN classifies the crop as one of the 26 ASL letters, with live webcam inference.",
+    full_description:
+      "This project recognises American Sign Language alphabet signs from images and webcam frames. It uses two models in sequence. First, a YOLOv8n hand detector locates the hand in the frame. Then a CNN classifier predicts the letter A–Z from the cropped hand image.\n\nThe classification notebook compares pretrained VGG-16, ResNet-18 and AlexNet models with a custom CNN and runs five-fold cross-validation. The detection notebook prepares CVAT annotations, trains the YOLO hand detector and includes live webcam inference.",
+    technologies: [
+      "Python",
+      "PyTorch",
+      "YOLOv8",
+      "OpenCV",
+      "scikit-learn",
+      "Jupyter Notebook",
+      "CVAT",
+    ],
+    cover_style: "retrieval",
+    github_url:
+      "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma/ASL%20project",
+    project_status: "completed",
+    is_published: true,
+    is_featured: true,
+    display_order: 3,
+    notice:
+      "Detection metrics (mAP, precision, recall) measure hand-box detection, not letter classification. Classification scores come from the recorded Colab run; rerunning with the local images may give different numbers.",
+    workflow_steps: [
+      "Webcam or image frame",
+      "YOLOv8n hand detector",
+      "Crop the most confident hand",
+      "Resize and normalise crop",
+      "Custom CNN classifies A–Z",
+      "Show letter on frame",
+    ],
+    sections: [
+      {
+        title: "Problem Statement",
+        body: "People who use sign language often need an interpreter. A model that reads ASL alphabet signs from a camera can support simple communication and learning tools.",
+      },
+      {
+        title: "Dataset",
+        body: "- Classification: 1,820 images across 26 letters, split into 1,274 training, 273 validation and 273 test images (up to 70 images per class, resized to 128×128)\n- Hand detection: CVAT hand boxes, prepared into 206 training images and 52 validation images",
+      },
+      {
+        title: "Models and Architecture",
+        body: "- Classifier comparison: VGG-16, ResNet-18, AlexNet and a custom CNN\n- Custom CNN: 425,626 trainable parameters, saved to models/mycnn_best.pth with class_names.json\n- Hand detector: YOLOv8n trained for 20 epochs on CPU at 640×640 images\n- The detector picks the most confident hand, crops it and sends the crop to the custom CNN",
+      },
+      {
+        title: "Results",
+        body: "Classification test accuracy (recorded run):\n\n| Model | Accuracy | Loss |\n|---|---:|---:|\n| ResNet-18 | 100.00% | 0.0040 |\n| VGG-16 | 99.27% | 0.0335 |\n| AlexNet | 98.90% | 0.0299 |\n| Custom CNN | 96.34% | 0.1373 |\n\nFive-fold cross-validation for the custom CNN gave a mean accuracy of 91.02% (standard deviation 3.25%).\n\nYOLOv8n hand detection on 52 validation images: precision 0.998, recall 1.000, mAP@0.50 0.995, mAP@0.50:0.95 0.718.",
+      },
+      {
+        title: "Limitations",
+        body: "- The test images are close to the training images (clean dataset photos), so webcam performance can be lower\n- Only still alphabet letters are classified, not words or motion signs\n- Webcam inference needs a local camera",
+      },
+      {
+        title: "Future Improvements",
+        body: "- Test on real webcam images with different lighting and backgrounds\n- Add two-hand signs and full words\n- Build a small web demo that shows the detected letter in real time",
+      },
+    ],
+    metrics: [
+      { label: "Letters classified", value: "26" },
+      { label: "Custom CNN test accuracy", value: "96.34%" },
+      { label: "5-fold mean accuracy", value: "91.02%" },
+      { label: "Hand detector mAP@0.50", value: "0.995" },
+    ],
+    screenshots: [],
+  }),
+
+  project({
+    id: "library-management-system",
+    title: "Library Management System (Python OOP)",
+    slug: "library-management-system",
+    category: "Python · OOP",
+    short_description:
+      "A menu-driven library program built with Python classes and CSV storage: add books, register students and faculty, issue and return books, and search by title or author.",
+    full_description:
+      "A console library management program written to practise object-oriented programming in Python. The code uses classes, inheritance, polymorphism and encapsulation. Students and faculty inherit from a shared Member class and have different borrowing limits.\n\nData is saved to three CSV files (books, members and borrowed records), so the library keeps its state after the program closes. Custom exceptions handle invalid input and common errors without stopping the program.",
+    technologies: ["Python", "OOP", "CSV files"],
+    cover_style: "grid",
+    github_url:
+      "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma/Library%20Management%20System",
+    project_status: "completed",
+    is_published: true,
+    is_featured: false,
+    display_order: 8,
+    notice: "",
+    workflow_steps: [
+      "Start menu",
+      "Add book or register member",
+      "Issue or return book",
+      "Save to CSV",
+      "Search or view books",
+    ],
+    sections: [
+      {
+        title: "Features",
+        body: "- Add new books (ISBN, title, author, total copies)\n- Register student and faculty members\n- Issue and return books\n- Search books by title or author (case-insensitive, partial words allowed)\n- View all books and available copies\n- Save and load data from CSV files\n- Handle invalid input with custom exceptions",
+      },
+      {
+        title: "OOP Design",
+        body: "- Book: stores ISBN, title, author, total copies and available copies\n- Member: base class for member ID, name and borrowed books\n- Student and Faculty: inherit from Member\n- Library: handles books, members, issuing, returning and CSV files\n- Polymorphism: get_borrowing_limit() returns 3 books for a student and 5 books for a faculty member\n- Encapsulation: all library operations live inside the Library class",
+      },
+      {
+        title: "How to Run",
+        body: "Run `python src/main.py` inside the Library Management System folder. The program shows a numbered menu and keeps running until the user selects Exit.",
+      },
+      {
+        title: "Data and Error Handling",
+        body: "CSV files: books.csv, members.csv and borrowed.csv. Custom errors cover: book not found, member not found, no copies available, borrowing limit reached, duplicate book, duplicate member, duplicate borrow, returning a book not borrowed, and invalid input. Names are normalised and member IDs are converted to uppercase.",
+      },
+      {
+        title: "Future Improvements",
+        body: "- Add a database such as SQLite instead of CSV files\n- Add due dates and late fees\n- Build a small web or desktop interface",
+      },
+    ],
+    metrics: [{ label: "Borrowing limit (student / faculty)", value: "3 / 5 books" }],
+    screenshots: [],
+  }),
+
+  project({
+    id: "car-dataset-feature-engineering",
+    title: "Car Dataset — EDA & Feature Engineering",
+    slug: "car-dataset-feature-engineering",
+    category: "Data Analysis · ML",
+    short_description:
+      "EDA and feature engineering on a 205-row car dataset, done twice: once with manual pandas steps and once with a reusable scikit-learn Pipeline.",
+    full_description:
+      "This project explores and prepares a car dataset for price prediction. It covers data checks, cleaning, charts of price and categories, and feature engineering such as brand extraction, word-to-number mapping, engine power ratio and power-to-weight ratio.\n\nThe work is done in two notebooks. The manual notebook shows every step in clear pandas code. The pipeline notebook wraps the same logic in a custom transformer and a scikit-learn ColumnTransformer, then fits it only on training data to avoid data leakage.",
+    technologies: [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter Notebook",
+    ],
+    cover_style: "grid",
+    github_url:
+      "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma/feature%20engineering%20projects",
+    project_status: "completed",
+    is_published: true,
+    is_featured: false,
+    display_order: 9,
+    notice:
+      "No price prediction model is trained in these notebooks. They prepare and check the features for a future model.",
+    workflow_steps: [
+      "Load car_dataset.csv",
+      "Check missing values and duplicates",
+      "Plot price and categories",
+      "Clean and engineer features",
+      "Split train and test",
+      "Encode and scale with a pipeline",
+    ],
+    sections: [
+      {
+        title: "Dataset",
+        body: "car_dataset.csv with 205 rows and 26 columns, including symboling, CarName, fueltype, aspiration, doornumber, carbody, drivewheel, enginelocation, engine and size fields, horsepower, fuel economy and price.",
+      },
+      {
+        title: "EDA and Cleaning",
+        body: "- Check shape, summary statistics, missing values and duplicates\n- Histogram and box plot of price to see the spread and outliers\n- Correlation heatmap of numeric columns\n- Bar charts of categorical columns such as fueltype, aspiration, carbody, drivewheel and enginetype\n- Fill missing numeric values with the median and drop car_ID",
+      },
+      {
+        title: "Feature Engineering",
+        body: "- Extract brand from CarName, for example alfa-romero\n- Map word numbers (two, four, six and so on) to numbers\n- Add engine_power_ratio = horsepower / enginesize\n- Add power_to_weight = horsepower / curbweight\n- Drop the original text columns\n- Split features and target (price), then one-hot encode categories and scale numeric columns with StandardScaler",
+      },
+      {
+        title: "Pipeline Notebook",
+        body: "The second notebook rebuilds the work as a scikit-learn Pipeline: a custom CarFeatureEngineer transformer creates the new columns, then a ColumnTransformer handles missing values, one-hot encoding and scaling. The pipeline is fitted on the training split only and then used to transform the test split.",
+      },
+      {
+        title: "Future Improvements",
+        body: "- Train and evaluate a regression model to predict price\n- Compare models with cross-validation\n- Add a small dashboard for exploring the data",
+      },
+    ],
+    metrics: [
+      { label: "Rows", value: "205" },
+      { label: "Columns", value: "26" },
+      { label: "Notebooks (manual and pipeline)", value: "2" },
+    ],
     screenshots: [],
   }),
 ];
