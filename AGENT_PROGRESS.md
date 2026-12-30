@@ -1,0 +1,120 @@
+# AGENT_PROGRESS.md
+
+Last updated: 2026-12-30
+
+## Overall objective
+
+Turn Sushma Karki's existing portfolio code into a polished, accurate portfolio with curated
+project content, a grounded portfolio assistant, and Vercel-ready build. Push the code to
+`github.com/sushma343/my_portfolio`.
+
+## Working repo
+
+- Local root: this folder (git repo, branch `main`).
+- Remote: `https://github.com/sushma343/my_portfolio.git`
+- Source of the code: attached archive `sushma-karki/` (existing TanStack Start portfolio).
+- Photo: `.cloud-attachments/...jpg` copied to `public/portrait.jpg`.
+
+## Architecture and stack
+
+- TanStack Start (React 19, TypeScript, Vite, SSR) + TanStack Router + TanStack Query.
+- Tailwind CSS v4, shadcn/ui components, Lucide icons.
+- Nitro server build (`.output/`), deployable on Vercel.
+- Optional Supabase backend (projects CRUD, auth, storage, contact messages) — unchanged.
+- NEW: static fallback project content so the public site works without Supabase.
+
+## Source audit results
+
+### Existing portfolio (attached `sushma-karki`)
+- Worked: build, tests (8 tests), routing, SSR, admin dashboard (needs Supabase env), theme toggle.
+- Needed: portrait placeholder, hard dependency on Supabase for projects/settings, missing
+  Learning and Personal Interests sections, old skills list, placeholder hero text.
+- Preserved: all routes, admin, auth, Supabase integration, design tokens, existing components.
+
+### GitHub repositories of `sushma343` (public API)
+| Repo | Content | Used in portfolio |
+| --- | --- | --- |
+| `my_portfolio` | empty (size 0) at audit time | target remote |
+| `MamaMate-Pregnancy-Companion` | Django 4.2, 15 apps, RAG assistant with 600 health chunks | Project 1 (featured) |
+| `NLP` | `movie recommendation/recommendation.ipynb` + MovieLens `movies.csv`, `ratings.csv`; item-item collaborative filtering | Project 3 (featured) |
+| `wia-ai-ml-assignments` | 18 notebooks (Python basics, OOP, NumPy, pandas, EDA) | Project 8 |
+| `Titanic_Survival_Predication` | EDA notebook | Project 7 |
+| `weather-project` | Open-Meteo fetch + CSV + Matplotlib plot | Project 6 |
+| `Document-Classifier` | empty repo | not shown |
+
+### `WomenInAnimation2026/PythonwithAIMLBatch1` branch `sushma`
+- GitHub API returns 404 (private or not accessible without auth). **Could not inspect.**
+- Local attachments contained 3 notebooks from that work, now used:
+  - `RNN_sentiment_Analysis.ipynb` — Twitter sentiment (English), 74,682 rows, 4 classes,
+    SimpleRNN in PyTorch, 5 epochs, test accuracy **29.58%** (near chance). The prompt called
+    this "Nepali Sentiment Analysis" and listed LSTM/Bi-LSTM/GRU/fine-tuned transformer, but
+    the inspected notebook does not contain those. Not claimed on the site; listed as future work.
+  - `Transformer_Implementation_Text_translation.ipynb` — custom PyTorch Transformer, English
+    to Nepali, 300 epochs, example "he is a teacher" -> "उनी शिक्षक हुन्".
+  - `movie_recommendation_project.ipynb` — user data analysis + feature engineering with
+    RandomForest vs Dummy baseline; interest-to-genre movie matcher; no predictive signal found.
+
+### Projects in the prompt that were NOT found
+- ASL project (American Sign Language) — not in the public repos or attachments.
+- Library Management System — not found.
+- Netflix Data Analysis / ML project — not found (no Netflix dataset in accessible repos).
+- Feature engineering: covered by `movie_recommendation_project.ipynb` (Project 5).
+
+## Completed tasks
+
+- [x] Audit of existing portfolio, all public repos, and attached notebooks.
+- [x] Working repo set up from the attached portfolio, remote set to `my_portfolio`.
+- [x] Hero with real portrait, full name, GitHub/LinkedIn/Email links.
+- [x] Content updated: identity, about, skills (grouped by area, verified only), learning,
+      personal interests, education.
+- [x] New sections: Learning & Exploration (04), Personal Interests (07); section numbers updated.
+- [x] Curated project data in `src/content/projects.ts`: 5 featured + 3 more, with problem,
+      objectives, features, architecture, datasets, results, limitations, future work.
+- [x] Static fallback in `src/lib/portfolio.server.ts` when Supabase is not configured.
+- [x] RAG portfolio assistant:
+  - knowledge base `src/content/knowledge.ts` (built from site and project content)
+  - lexical IDF retrieval `src/lib/rag.ts`
+  - API route `src/routes/api/chat.ts` (OpenAI-compatible provider via env; retrieval-only
+    fallback without a key; prompt rules against guessing)
+  - chat widget `src/components/site/ChatWidget.tsx` (suggested questions, history,
+    loading, error, clear chat, source labels)
+  - chatbot is a portfolio feature, not listed as a project.
+- [x] `.env.example`, CI workflow, `AGENT_PROGRESS.md`.
+
+## Tests performed
+
+- `bun run build` -> success, route tree includes `/api/chat`.
+- `bun run test` -> 3 files, 13 tests passed (including 5 new assistant tests).
+- Production server (`PORT=3100 node .output/server/index.mjs`) checked with curl:
+  - `/` 200, `/projects` 200, `/projects/mamamate-pregnancy-companion` 200,
+    `/projects/sentiment-analysis-rnn` 200, `/sitemap.xml` 200, `/portrait.jpg` 200.
+  - Home HTML contains name, portrait, Learning and Interests sections, project titles.
+  - `POST /api/chat` with "Explain the MamaMate project" -> grounded answer from retrieved content.
+  - `POST /api/chat` with unknown text -> "could not find" reply.
+  - `POST /api/chat` with empty messages -> 400.
+- Not tested: LLM provider path (no API key available), browser click-through of the chat
+  panel, mobile view, admin dashboard (needs Supabase env).
+
+## Deployment status
+
+- NOT deployed. Vercel CLI is not installed and no Vercel token is present.
+- Git push NOT done: no valid GitHub token is available (`~/.config/gh/hosts.yml` has no token;
+  the GitHub app connector returned HTTP 400). The commit is ready locally.
+
+## Missing configuration
+
+- GitHub push access (token with repo scope) for `sushma343/my_portfolio`.
+- Vercel account link/token for deployment.
+- Optional LLM key for the assistant (e.g. `GROQ_API_KEY` or `LLM_API_KEY`).
+- Optional Supabase env values to enable `/admin`.
+- Resume PDF (upload from `/admin/resume` once Supabase is set up).
+
+## Next steps
+
+1. Push local `main` to `https://github.com/sushma343/my_portfolio.git`.
+2. Import the repo in Vercel (framework preset: TanStack Start / Nitro detects Vercel).
+3. Add env vars in Vercel: `GROQ_API_KEY` (or another provider) for the assistant.
+4. Add a resume PDF and optional project screenshots.
+5. If the `WomenInAnimation2026/...` `sushma` branch becomes accessible, verify the ASL,
+   Library Management and Netflix projects and add accurate cards; also confirm if a
+   Nepali dataset version of the sentiment notebook exists.

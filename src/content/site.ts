@@ -1,0 +1,149 @@
+/**
+ * Static portfolio content. Edit this file to change personal details, skills and education.
+ * Curated projects live in src/content/projects.ts. If the admin backend (Supabase) is
+ * connected, projects, resume, email and GitHub link come from there instead.
+ */
+export const person = {
+  name: "Sushma Karki",
+  shortName: "Sushma",
+  identity: "Computer Engineering Graduate · Aspiring AI/ML Engineer",
+  shortIdentity: "Aspiring AI/ML Engineer",
+  headline: "Building intelligent systems through AI, machine learning and engineering.",
+  intro:
+    "I'm a Computer Engineering graduate from Kathmandu, Nepal, curious about how intelligent systems work. I learn from the fundamentals, experiment with models, and turn ideas into practical applications.",
+  location: "Kathmandu, Nepal",
+  phone: "+9779862139696",
+  phoneDisplay: "+977 986-2139696",
+  email: "sushmasince2026@gmail.com",
+  github: "https://github.com/sushma343",
+  linkedin: "https://linkedin.com/in/sushma-karki-359429320",
+  educationLine: "B.E. Computer Engineering, Kantipur City College (2022–2026)",
+} as const;
+
+export const about = {
+  paragraphs: [
+    "I'm a Computer Engineering graduate from Kantipur City College in Kathmandu, Nepal. My main interest is Artificial Intelligence and Machine Learning.",
+    "I learn by doing. I started with Python and data analysis, then moved to neural networks, natural language processing, transformers and Retrieval-Augmented Generation. Each project teaches me one new layer of the stack.",
+    "I am particularly interested in NLP, Large Language Models, RAG systems and Computer Vision. I want to build simple, useful tools that solve real problems, and I am honest about what my projects do and do not do yet.",
+  ],
+  interests: [
+    "Natural Language Processing",
+    "Large Language Models",
+    "Retrieval-Augmented Generation",
+    "Computer Vision",
+    "Deep Learning",
+    "Generative AI",
+    "AI Application Development",
+  ],
+} as const;
+
+/**
+ * Skills are grouped by area. Every item listed here appears in the code, notebooks
+ * or repositories audited for this portfolio. Items still being learned are in a
+ * separate group so the status stays clear.
+ */
+export const skillGroups = [
+  {
+    title: "Programming Languages",
+    items: ["Python", "C", "C++", "JavaScript", "TypeScript", "SQL"],
+  },
+  {
+    title: "AI & Machine Learning",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "NLTK",
+      "Transformers",
+      "RNN / LSTM concepts",
+      "CNNs",
+      "Transfer Learning",
+    ],
+  },
+  {
+    title: "Data & NLP",
+    items: ["pandas", "NumPy", "Matplotlib", "Seaborn", "Tokenization", "TF-IDF", "Feature Engineering"],
+  },
+  {
+    title: "Backend Development",
+    items: ["Django", "Django REST Framework", "FastAPI", "JWT authentication"],
+  },
+  {
+    title: "Frontend Development",
+    items: ["React", "HTML", "CSS", "Tailwind CSS", "TanStack Start"],
+  },
+  {
+    title: "Databases & Vector Search",
+    items: ["SQLite", "PostgreSQL", "MongoDB", "ChromaDB", "Pinecone"],
+  },
+  {
+    title: "Generative AI",
+    items: ["Large Language Models", "Retrieval-Augmented Generation", "Hugging Face", "LangChain", "Prompt Engineering"],
+  },
+  {
+    title: "Developer Tools",
+    items: ["Git", "GitHub", "Linux", "VS Code", "Jupyter Notebook", "Vercel"],
+  },
+] as const;
+
+/** Technologies she is exploring right now, not yet claimed as experience. */
+export const learningNow = {
+  title: "Currently exploring",
+  items: ["Fine-tuning transformer models", "RAG evaluation", "Computer vision for sign language", "Model deployment"],
+} as const;
+
+export const learning = {
+  intro:
+    "Learning is the core of what I do. I read, take courses, rebuild things from first principles and then write my own version.",
+  items: [
+    {
+      title: "Neural networks from basics",
+      body: "Built a SimpleRNN in PyTorch for sentiment classification and a full Transformer encoder-decoder for English to Nepali translation: embeddings, positional encoding, multi-head attention and masking written by hand.",
+    },
+    {
+      title: "Retrieval-Augmented Generation",
+      body: "Built MamaMate's assistant: 600 trusted maternal-health text chunks from WHO, NHS and other public sources, retrieval, source links, safety rules, and an LLM layer with a graceful fallback when no API key is available.",
+    },
+    {
+      title: "Collaborative and content-based recommendation",
+      body: "Practised item-item collaborative filtering with cosine similarity on MovieLens data, and a content-based genre matcher that compares recommendations honestly against a baseline.",
+    },
+    {
+      title: "Data analysis and feature engineering",
+      body: "Cleaning, encoding, scaling, outlier checks, exploratory analysis and cross-validated feature importance. I report when a model does not beat the baseline.",
+    },
+  ],
+} as const;
+
+export const personalInterests = [
+  { title: "Hiking", body: "Walking in the hills around the Kathmandu valley and discovering new places." },
+  { title: "Badminton", body: "A regular game to clear my head and stay active." },
+  { title: "Music", body: "Music helps me focus while I study and build projects." },
+  { title: "Learning new things", body: "I like trying new tools and ideas, and understanding how they work inside." },
+] as const;
+
+export const education = [
+  {
+    degree: "Bachelor's in Computer Engineering",
+    institution: "Kantipur City College",
+    location: "Putalisadak, Kathmandu, Nepal",
+    period: "2022–2026",
+    status: "Completed",
+    summary:
+      "Undergraduate studies in Computer Engineering. This degree gave me the foundation for my interest in Artificial Intelligence and Machine Learning.",
+    coursework: [] as string[],
+  },
+];
+
+/** Home page sections, in order. Add future sections here. */
+export const navSections = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "learning", label: "Learning" },
+  { id: "education", label: "Education" },
+  { id: "resume", label: "Resume" },
+  { id: "interests", label: "Interests" },
+  { id: "contact", label: "Contact" },
+] as const;
