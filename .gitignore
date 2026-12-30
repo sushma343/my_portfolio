@@ -40,3 +40,4 @@ extracted/
 
 # Vercel CLI local link
 .vercel
+.env*

@@ -25,7 +25,8 @@ function provider() {
     {
       key: process.env["GROQ_API_KEY"],
       base: "https://api.groq.com/openai/v1",
-      model: process.env["GROQ_MODEL"] ?? "llama-3.3-70b-versatile",
+      model: process.env["GROQ_MODEL"] ?? "openai/gpt-oss-20b",
+      reasoning: "low",
     },
     {
       key: process.env["OPENROUTER_API_KEY"],
@@ -91,7 +92,8 @@ export const Route = createFileRoute("/api/chat")({
             body: JSON.stringify({
               model: p.model,
               temperature: 0.2,
-              max_tokens: 500,
+              max_tokens: 800,
+              ...("reasoning" in p && p.reasoning ? { reasoning_effort: p.reasoning } : {}),
               messages: [
                 {
                   role: "system",
