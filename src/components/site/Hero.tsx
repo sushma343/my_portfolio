@@ -102,17 +102,8 @@ export function Hero({ settings }: { settings: SiteSettings }) {
                 <span className="text-brand">$</span> whoami
               </p>
               <p className="text-muted-foreground">sushma karki — computer engineering graduate</p>
-              <p className="mt-2">
-                <span className="text-brand">$</span> cat interests.txt
-              </p>
-              <p className="text-muted-foreground">ai · ml · nlp · llms · rag · computer vision</p>
-              <p className="mt-2">
-                <span className="text-brand">$</span> cat now.txt
-              </p>
-              <p className="text-muted-foreground">learning by building — one project at a time</p>
-              <p className="text-muted-foreground">
-                sushma karki — computer engineering graduate, aspiring ai/ml engineer
-              </p>
+              <p className="text-muted-foreground">sushma karki</p>
+              <p className="text-muted-foreground">aspiring ai/ML engineer</p>
             </div>
           </div>
         </div>

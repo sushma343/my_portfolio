@@ -228,62 +228,6 @@ export const curatedProjects: Project[] = [
   }),
 
   project({
-    id: "transformer-text-translation",
-    title: "Transformer from Scratch — English to Nepali Translation",
-    slug: "transformer-text-translation",
-    category: "NLP · Deep Learning",
-    short_description:
-      "A complete encoder-decoder Transformer written from scratch in PyTorch, with multi-head attention, positional encoding and greedy decoding, trained to translate English sentences into Nepali.",
-    full_description:
-      'A full implementation of the Transformer architecture from the paper "Attention Is All You Need", written in PyTorch without a translation library. The notebook contains every building block: scaled dot-product attention, multi-head attention, a feed-forward network, positional encoding, an encoder stack, a decoder stack and a final output layer.\n\nThe model is trained on a small English-Nepali sentence dataset and translates short sentences with greedy decoding. For example, "he is a teacher" becomes "उनी शिक्षक हुन्". Every module is written by hand, so the notebook shows how attention, masking and positional encoding work together.',
-    technologies: ["Python", "PyTorch", "Jupyter Notebook"],
-    cover_style: "grid",
-    github_url: "https://github.com/WomenInAnimation2026/PythonwithAIMLBatch1/tree/sushma",
-    project_status: "completed",
-    is_published: true,
-    is_featured: true,
-    display_order: 5,
-    notice:
-      "Trained on a very small dataset for learning purposes. It translates short simple sentences only.",
-    workflow_steps: [
-      "Sentence pairs",
-      "Vocabulary and special tokens",
-      "Encoder stack",
-      "Decoder stack with masking",
-      "Train with cross-entropy loss",
-      "Greedy decoding",
-    ],
-    sections: [
-      {
-        title: "Objectives",
-        body: "Understand the Transformer by building every part of it, and train it on a real translation task between English and Nepali.",
-      },
-      {
-        title: "Architecture",
-        body: "- d_model = 128, 4 attention heads, d_ff = 512\n- PositionalEncoding with sine and cosine functions\n- ScaledDotProductAttention and MultiHeadAttention with separate Q, K, V and output projections\n- EncoderLayer: self-attention, LayerNorm, FeedForwardNetwork, residual connections\n- DecoderLayer: masked self-attention, cross-attention, LayerNorm, feed-forward network\n- Final linear layer to the target vocabulary\n- Adam optimiser with learning rate 0.0003, beta2 0.98, eps 1e-9 and gradient clipping at 1.0\n- 300 epochs",
-      },
-      {
-        title: "Decoding and Example",
-        body: 'generate_text encodes the source sentence, masks padding, then generates one token at a time. Padding and start tokens are blocked from being chosen. Output for "he is a teacher" was "उनी शिक्षक हुन्" (step 1: उनी, step 2: शिक्षक, step 3: हुन्, step 4: EOS).',
-      },
-      {
-        title: "Limitations",
-        body: "- The training set is a small toy dataset, so vocabulary and generalisation are limited\n- It does not use a BLEU score evaluation yet\n- Training for 300 epochs takes time on CPU",
-      },
-      {
-        title: "Future Improvements",
-        body: "- Use a larger English-Nepali parallel corpus\n- Tune with learning-rate warm-up and label smoothing\n- Add BLEU evaluation and beam search decoding\n- Save the model weights for reuse in a simple web demo",
-      },
-    ],
-    metrics: [
-      { label: "Model dimensions", value: "128" },
-      { label: "Attention heads", value: "4" },
-      { label: "Training epochs", value: "300" },
-    ],
-    screenshots: [],
-  }),
-
-  project({
     id: "weather-data-analysis",
     title: "Weather Data Analysis",
     slug: "weather-data-analysis",

@@ -107,7 +107,6 @@ export function Navbar({ settings }: { settings: SiteSettings }) {
             Portfolio
             <span className="text-brand">.</span>
           </span>
-          <span className="eyebrow hidden truncate text-muted-foreground xl:inline">Home</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
